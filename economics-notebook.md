@@ -2,9 +2,10 @@
 
 ## Session 1 — 16 Nov 2026: Interest Rates
 
-- Rates up → borrowing down → spending down → inflation down, unemployment up.
-- History: Volcker raised rates to ~20% (1979–82), which killed inflation and caused a recession.
-- Me: Fed hikes → stronger dollar/manat vs yuan → my China goods get cheaper.
+- **In one line:** The interest rate is the price of money. The central bank sets it, and everything else follows.
+- **How it works:** Rates go up → loans get expensive → people spend less → prices calm down → but jobs are lost.
+- **History:** In 1980, Volcker raised US rates to ~20%. Inflation died, but a painful recession followed.
+- **For me:** When the Fed raises rates, the dollar (and so the manat) gets stronger, and my China goods get a bit cheaper.
 
 ★ **A central bank can't create a good economy. It can only choose its pain: inflation or unemployment. Every rate decision is a bet on which pain is worse right now.**
 
@@ -14,10 +15,11 @@
 
 ## Session 2 — 19 Nov 2026: Inflation (+ Anthropic IPO)
 
-- Anthropic IPO: priced at $83 and opened at ~$111. Market value ~$1.5–2T, money raised ~$100B. Market value ≠ money raised.
-- Inflation has 3 causes: too much money, costly production (oil/war), expectations.
-- History: Weimar 1923 and Zimbabwe 2008, where governments printed money and it became worthless.
-- Me: in inflation, hold goods rather than cash, and price by restocking cost.
+- **In one line:** Inflation means your money buys less every year.
+- **3 causes:** Too much money printed. Things get costly to make (oil, war). People expect prices to rise, so they do.
+- **History:** Germany 1923 and Zimbabwe 2008 printed money to pay their bills, and it became worthless paper.
+- **Anthropic IPO:** Sold at $83, opened at ~$111. The company is worth ~$1.5–2 trillion, but it only raised ~$100 billion. Value is not the same as cash raised.
+- **For me:** When prices rise, goods are safer than cash. Always price by what it costs to restock, not what I paid.
 
 ★ **In finance, the easiest profits usually go to whoever is closest to the deal. By the time a price reaches the public, the cheap part is gone.**
 
@@ -25,13 +27,14 @@
 
 ★ **Hyperinflation is never just economics. It is always a government that cannot pay its bills and chooses to print.**
 
-## Session 3 — 20 Nov 2026: The 2008 Crisis (+ how loan payments work)
+## Session 3 — 20 Nov 2026: The 2008 Crisis (+ how loans work)
 
-- Cheap money → bad home loans → bundled and sold as "AAA" → bought with 30:1 leverage → defaults → panic → Lehman fell.
-- Fix after 2008: bailouts, zero rates + QE, less bank leverage, and banks must keep 5% of what they sell ("skin in the game").
-- Today's echo: private credit, meaning risky loans outside banks. Watch the leverage.
-- Loans (amortization): interest is charged only on what you still owe, so early payments are mostly interest. 1000 AZN at 36%/12 months ≈ 100.5/month, 205 AZN total interest. Paying early saves the most. Watch out for "flat" rates and fees.
-- Credit cards are free inside the grace period and very expensive after it. My Birbank card was ~0.103%/day (~45%/yr real).
+- **In one line:** Bad home loans + borrowed money + no trust = the 2008 world crisis.
+- **The chain:** Cheap money → loans to people who couldn't pay → loans packed and sold as "safe" → banks bought them with 30x borrowed money → people stopped paying → panic → Lehman Brothers died.
+- **The fix:** Rescues, zero rates, money printing (QE), and a new rule: banks must keep 5% of the loans they sell.
+- **Watch today:** "Private credit," risky lending outside banks. The question is how much borrowed money is behind it.
+- **How loans work:** Interest is only charged on what you still owe, so the first payments are mostly interest. Paying early saves the most.
+- **For me:** My Birbank card cost ~0.103% a day (~45% a year). Free inside the grace period, very expensive after it.
 
 ★ **When the person who makes a loan doesn't carry its risk, bad loans multiply.**
 
@@ -49,10 +52,11 @@
 
 ## Session 4 — 22 Nov 2026: Why the Dollar Rules the World
 
-- History: Bretton Woods 1944 (dollar tied to gold) → Nixon ended gold link 1971 → petrodollar 1974.
-- Dollar = ~57% of world reserves (was 72%). Yuan only ~2%. China's trade in yuan is rising.
-- Every dollar payment settles in New York → US law → sanctions. Russia had ~$300B frozen in 2022.
-- Gold: can't be frozen at home, but pays no interest, swings in price, and can't defend the manat peg. Diversify before trouble, not during it.
+- **In one line:** The world saves, trades and borrows in dollars, and that gives America huge power.
+- **History:** 1944, the dollar was tied to gold. 1971, Nixon cut the gold link. 1974, oil started being sold in dollars.
+- **Today:** Dollars are ~57% of world savings (down from 72%). The yuan is only ~2%, but more China trade now happens in yuan.
+- **How the power works:** Every dollar payment passes through New York, so US law applies everywhere. Russia had ~$300 billion frozen in 2022.
+- **Gold:** Can't be frozen at home, but it pays no interest, its price swings, and it can't hold the manat at 1.70.
 
 ★ **A currency rules the world not because it's strong, but because it's trusted, and because there's no better alternative.**
 
@@ -66,10 +70,11 @@
 
 ## Session 5 — 22 Nov 2026: Oil and Azerbaijan
 
-- Oil demand is inelastic, so small supply changes swing the price hugely. Brent ~$106 → ~$92 in Nov 2026 on peace hopes.
-- Oil down → fewer dollars → less state spending → reserves used to hold the manat → devaluation if it lasts too long.
-- History: 2014–15 crash (shale + OPEC refused to cut) → manat 0.78 → ~1.55. SOFAZ savings softened it; Venezuela had none.
-- Me: cheap oil = cheaper shipping, but also customers with less money. Watch both cost and demand.
+- **In one line:** For Azerbaijan, the oil price decides almost everything.
+- **Why oil swings so much:** People can't stop using oil quickly, so a small shortage or surplus moves the price a lot.
+- **The chain:** Oil down → fewer dollars come in → government spends less → reserves are used to hold the manat → if it lasts too long, devaluation.
+- **History:** 2014–15, oil fell from ~$110 to under $30. The manat went from 0.78 to ~1.55. SOFAZ savings softened the fall; Venezuela had no savings and collapsed.
+- **For me:** Cheap oil means cheaper shipping, but also customers with less money. Always check both.
 
 ★ **When something is necessary, small changes in supply cause huge changes in price.**
 
@@ -83,12 +88,13 @@
 
 ## Session 6 — 23 Nov 2026: Exchange Rates and Pegs
 
-- Fixed (Azerbaijan 1.70): stable, but needs big reserves and breaks suddenly. Float (Turkey ~50/$, rate 36%): saves reserves, but the price swings.
-- Impossible Trinity: fixed rate + free money flows + own interest rate, and you can only pick 2.
-- History: 1992 Soros broke the pound's peg. Turkey 2021 cut rates with high inflation → lira 8 → 18, inflation ~85%.
-- High manat rates = a risk premium for trust. Kazakhstan floated in 2015, while Azerbaijan pegged again.
-- My answer: keep the peg for decades while oil-dependent, and float once the economy is diversified.
-- Peg + oil boom → cheap imports, rising local prices → local production loses. Fix: save oil money abroad, make producing cheaper, pick sectors imports can't kill.
+- **In one line:** A country can fix its currency's price (Azerbaijan) or let the market set it (Turkey).
+- **Fixed:** Stable and easy to plan, but needs big reserves, and when it breaks, it breaks suddenly.
+- **Floating:** Saves reserves, but the price moves every day.
+- **Impossible Trinity:** Fixed rate, free money flows, your own interest rate. You can only have 2 of the 3.
+- **History:** 1992, Soros bet against the British pound's peg and won ~$1 billion. 2021, Turkey cut rates while inflation was high, and the lira crashed from 8 to 18.
+- **The peg's hidden cost:** A stable manat makes imports cheap, so producing locally gets harder.
+- **My answer:** Keep the peg while Azerbaijan depends on oil. Float only once the economy is diversified.
 
 ★ **No country can have a fixed currency, free money flows, and its own interest rates all at once. Choosing two means giving up the third.**
 
@@ -106,13 +112,13 @@
 
 ## Session 7 — 24 Nov 2026: The Stock Market and Bubbles
 
-- Share = piece of a company's future profits. Price = expected profits + interest rates (rates up → stocks down).
-- **P/E ratio** = share price ÷ yearly profit per share = how many years of today's profit you pay. P/E 15 = normal and calm. P/E 100 = betting on huge future growth. Only works if the company has profits.
-- **Price-to-sales** = company value ÷ yearly revenue (used when there's no profit yet). Walmart ~1×, Apple/Google ~6–10×, Nvidia ~20–25×, Anthropic ~45–76×. A high multiple = the market expects sales to multiply.
-- Dot-com: Nasdaq up ~5x, then down ~78% (2000–02). The internet was real; Amazon fell 90%+, then won.
-- AI today: Anthropic $61.5B (Mar 2025) → ~$1.5T (IPO). Big losses, "circular deals." Real revenue vs bubble debate.
-- Stage 5 signals: revenue growth slowing while costs keep rising, AI spending cuts, failed fundraising, rising rates.
-- Early money went to private investors (VC, big tech, funds). The public's door was the shovel sellers (Nvidia).
+- **In one line:** A share is a small piece of a company's future profits.
+- **What moves prices:** Expected profits, and interest rates. When rates go up, stocks usually go down.
+- **P/E ratio:** Price ÷ yearly profit = how many years of today's profit you pay. 15 is calm. 100 is a big bet on growth.
+- **Price-to-sales:** Used when there's no profit yet. Walmart ~1×, Apple ~6–10×, Anthropic ~45–76×. A high number means the market expects sales to multiply.
+- **History:** Dot-com, 2000. The internet was real, but prices fell ~78%. Amazon fell over 90%, then became a giant.
+- **AI today:** Anthropic went from $61.5 billion (2025) to ~$1.5 trillion (IPO). Real sales are growing, but so are losses.
+- **Warning signs to watch:** Sales growth slowing, AI spending cuts, failed fundraising, rising rates.
 
 ★ **A stock price is not the value of a company today. It's a bet on its future.**
 
@@ -126,11 +132,11 @@
 
 ## Session 8 — 27 Nov 2026: Trade and Tariffs
 
-- Comparative advantage (Ricardo 1817): each does what it's relatively best at, then trades, and both gain.
-- Tariff = tax on imports, paid mostly by your own buyers. Retaliation hurts your exporters (US soybeans).
-- History: Smoot-Hawley 1930 → world trade down ~2/3. China joined the WTO 2001 → "China Shock." US tariffs on China peaked at 145% (2025), now easing.
-- Trade diversion: when the US blocks China, Chinese sellers push harder into other markets, which is good for importers like me.
-- Tariffs can work only if temporary, conditional, and the protected firm must compete (Korea). Usually they become permanent.
+- **In one line:** Everyone gains when each country makes what it's relatively best at, then trades.
+- **Tariff:** A tax on imports. Your own buyers pay most of it, not the foreigners.
+- **History:** 1930, the US raised tariffs and world trade fell by ~2/3. 2001, China joined the WTO and became the world's factory. US tariffs on China hit 145% in 2025 and are now easing.
+- **Hidden effect:** When the US blocks China, Chinese sellers push harder into other markets. Good for importers like me.
+- **When tariffs can work:** Only if temporary, and the protected company must still compete (South Korea did this).
 
 ★ **Trade isn't about who's best at everything. It's about everyone doing what they're relatively best at, and swapping.**
 
@@ -142,12 +148,13 @@
 
 ## Session 9 — 30 Nov 2026: Recessions (+ the yield curve)
 
-- Recession = economy shrinks (rule of thumb: 2 quarters of falling GDP). Fear spiral: people save → shops sell less → jobs cut → less spending.
-- Causes: Fed squeezes too hard, bubbles burst, shocks, too much debt.
-- History: Great Depression 1929–33 (wrong policy, ~25% unemployment) vs COVID 2020 (huge support, 2 months, then inflation).
-- Warning lights: inverted yield curve, Sahm Rule (unemployment up ~0.5 pt), layoffs. US now: GDP +3.4% in Q3, unemployment ~4%.
-- **Yield curve** = interest rates by loan length. Normal: long pays more. Inverted: short pays more = market expects bad times and rate cuts.
-- Me in a recession: no big stock, no debt, cash in short deposits. Opportunities: cheaper ads, desperate suppliers, weak competitors leaving, cheaper items.
+- **In one line:** A recession is when the economy shrinks, and fear makes it shrink more.
+- **The fear spiral:** People save → shops sell less → jobs are cut → people spend even less.
+- **What causes them:** Rates too high, bubbles bursting, sudden shocks, too much debt.
+- **History:** 1929, governments did the wrong things, and unemployment hit 25%. 2020 (COVID), huge support ended it in 2 months, but caused inflation later.
+- **Yield curve:** Normally, long loans pay more interest than short ones. When short loans pay more, the market expects bad times.
+- **Other warning signs:** Unemployment rising ~0.5 points, more layoffs.
+- **For me in a recession:** Don't stock up, avoid debt, keep cash. Look for cheaper ads, desperate suppliers, competitors leaving, and sell more small, cheap items.
 
 ★ **One person's spending is another person's income. When everyone saves out of fear, everyone gets poorer.**
 
@@ -161,15 +168,15 @@
 
 ## Session 10 — 30 Nov 2026: Government Debt
 
-- Deficit = this year's overspending. Debt = all past deficits added up.
-- US: ~$40T debt (~100% of GDP), ~$5.6T yearly taxes, ~$1.05T net interest (~1 in 5 tax dollars).
-- Governments roll debt over instead of repaying. What matters is debt-to-GDP, and growth vs interest rate.
-- Japan ~250% of GDP and fine (own currency, own lenders). Greece ~130% and collapsed (euro it can't print).
-- Ways out: growth (painless), inflation + low rates ("financial repression," post-WWII US), cuts and taxes (unpopular).
-- Bonds: price down = interest up. Lenders don't coordinate. They all sell on the same news, and new borrowing must match the market rate.
-- UK 2022: unfunded tax cuts → bond selloff → pound record low → pension doom loop → BoE bought bonds → Truss out after 49 days.
-- Unstopped spiral: weak currency → inflation → higher rates → recession → bigger deficit → less trust → austerity or IMF (UK 1976).
-- Stop it: a big buyer promises "whatever it takes" (Draghi 2012) + a gradual, credible plan + fix the cause. Best: build trust before trouble.
+- **In one line:** Countries never really repay debt. They keep borrowing, and it works only while lenders trust them.
+- **Two words:** Deficit = overspending this year. Debt = all the overspending added up.
+- **US today:** ~$40 trillion of debt. Earns ~$5.6 trillion a year in taxes, and ~$1 trillion goes just to interest (1 of every 5 tax dollars).
+- **What matters:** Debt compared to the economy's size, and whether the economy grows faster than the interest.
+- **Whose currency:** Japan owes ~250% of its economy and is fine (its own yen). Greece owed ~130% and collapsed (euros it can't print).
+- **3 ways out:** Grow (painless), let inflation shrink the debt (savers pay), or cut spending and raise taxes (voters get angry).
+- **How lenders "vote":** They sell bonds → bond prices fall → interest rates rise automatically → new borrowing costs more. No one coordinates; they just read the same news.
+- **History:** UK 2022. Unfunded tax cuts → bond sell-off → pound at a record low → pension funds near collapse → central bank stepped in → PM Truss out after 49 days.
+- **How to stop a spiral:** A big buyer promises "whatever it takes" (Europe 2012), plus a slow, believable repair plan. Best of all: build trust before trouble.
 
 ★ **A country's debt is dangerous not when it's big, but when interest grows faster than the economy.**
 
