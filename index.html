@@ -175,6 +175,36 @@ nav button.on span{filter:none;opacity:1}
 .insight .ih{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8fd8f0;text-transform:uppercase;letter-spacing:.05em}
 .insight .it{font-size:16px;line-height:1.45;margin-top:6px;font-weight:600}
 .insight .nx{border:0;background:#ffffff14;color:#cfefff;border-radius:10px;padding:5px 9px;font-size:13px}
+.sx-head{position:relative;margin:-4px -4px 14px;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(135deg,var(--a1),var(--a2));overflow:hidden}
+.sx-head .emo{position:absolute;right:-6px;top:-10px;font-size:92px;opacity:.22;transform:rotate(12deg)}
+.sx-badge{display:inline-block;background:#0006;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:20px}
+.sx-date{display:inline-block;color:#ffffffcc;font-size:12.5px;margin-left:6px}
+.sx-title{font-size:25px;font-weight:900;line-height:1.15;margin-top:10px;color:#fff;text-shadow:0 2px 12px #0005}
+.sx-sub{font-size:14px;color:#ffffffd0;margin-top:4px}
+.sx-lead{font-size:17px;line-height:1.45;font-weight:600;color:#fff;padding:4px 4px 14px;border-bottom:1px solid #ffffff14;margin-bottom:14px}
+.sx-quote{position:relative;background:#0f1430;border:1px solid #4cc9f066;border-radius:18px;padding:22px 16px 14px 18px;margin-bottom:16px;font-size:18px;font-weight:700;line-height:1.4}
+.sx-quote::before{content:"“";position:absolute;left:10px;top:-14px;font-size:64px;color:#4cc9f0;font-family:Georgia,serif;line-height:1}
+.sx-quote small{display:block;font-size:11.5px;font-weight:600;color:#8fd8f0;letter-spacing:.06em;text-transform:uppercase;margin-top:10px}
+.sx-sec{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+.sx-sec::after{content:"";flex:1;height:1px;background:#ffffff18}
+.sx-card{background:#1f2147;border-radius:14px;padding:12px 13px;margin-bottom:8px;line-height:1.5;font-size:15px}
+.sx-card.hist{background:#2a2238;border-left:3px solid #c9a227}
+.sx-card.me{background:linear-gradient(135deg,#3a2614,#2b1f3a);border-left:3px solid #ff9f43}
+.sx-lbl{font-size:12px;font-weight:700;color:#b9a8ff;margin-bottom:4px}
+.sx-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sx-flow span.st{background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:6px 9px;font-size:14px;line-height:1.3}
+.sx-flow i{font-style:normal;color:#4cc9f0;font-weight:900}
+.num{color:#ffd166;font-weight:700}
+.sx-star{display:flex;gap:12px;align-items:flex-start;background:#17193a;border-radius:16px;padding:13px;margin-bottom:9px;border-left:4px solid var(--c);line-height:1.45;font-size:15.5px;font-weight:600}
+.sx-star b.n{font-size:22px;font-weight:900;color:var(--c);min-width:30px;line-height:1.1}
+.sx-star.cur{box-shadow:0 0 0 2px var(--c),0 0 20px color-mix(in srgb,var(--c) 40%,transparent)}
+.sx-nav{display:flex;gap:8px;margin-top:16px}
+.sx-nav .btn{flex:1}
+.sx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sx-tile{border:0;text-align:left;color:#fff;border-radius:16px;padding:12px;min-height:96px;background:linear-gradient(135deg,var(--a1),var(--a2));position:relative;overflow:hidden}
+.sx-tile .e{position:absolute;right:4px;bottom:-6px;font-size:44px;opacity:.35}
+.sx-tile b{display:block;font-size:15px;line-height:1.2;margin-top:4px}
+.sx-tile small{font-size:11px;opacity:.85}
 .nb-b{margin:6px 0;line-height:1.45;font-size:14.5px;color:#dfe2ff}
 .nb-s{margin:8px 0;padding:10px;border-radius:12px;background:#1d2f4f;line-height:1.45;font-size:15px}
 .nb-s.cur{border:2px solid #4cc9f0}
@@ -380,6 +410,33 @@ function todayInsight(){const all=insights();if(!all.length)return null;const k=
  const dayNo=Math.floor(new Date(k+'T12:00:00').getTime()/86400000);const perm=seededPerm(all.length,all.length*7919);
  return all[perm[(dayNo+off)%all.length]]}
 const mdInline=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const SX_PAL=[['#5b3cc4','#1e8fbf'],['#c2410c','#7c2d12'],['#be123c','#581c87'],['#047857','#155e75'],['#b45309','#713f12'],['#0e7490','#1e3a8a'],['#7c3aed','#db2777'],['#0f766e','#365314'],['#9f1239','#1e1b4b'],['#1d4ed8','#0f172a']];
+const STAR_C=['#4cc9f0','#f15bb5','#ffd166','#80ed99','#ff7a59','#a0a0ff','#ffb703','#2ec4b6'];
+function topicEmoji(t){t=t.toLowerCase();const m=[['interest','🏦'],['inflation','🔥'],['crisis','💥'],['dollar','💵'],['oil','🛢️'],['exchange','💱'],['peg','💱'],['stock','📈'],['bubble','🫧'],['trade','🚢'],['tariff','🚢'],['recession','📉'],['bank','🏦'],['debt','💳'],['tax','🧾'],['china','🐉'],['gold','🥇'],['crypto','🪙'],['job','👷'],['growth','🌱']];for(const [k,e] of m)if(t.includes(k))return e;return '📚'}
+function parseTitle(t){const m=t.match(/^Session\s*(\d+)\s*[—-]\s*([^:]+):\s*(.*)$/i);if(!m)return {n:'',date:'',topic:t,sub:''};const rest=m[3];const sm=rest.match(/^(.*?)\s*(\(.*\))\s*$/);return {n:m[1],date:m[2].trim(),topic:sm?sm[1]:rest,sub:sm?sm[2].replace(/^\(|\)$/g,''):''}}
+function hiNum(h){return h.replace(/(&#?\w+;)|(~?[$€£]?\d[\d.,]*(?:\s?(?:%|×|x\b|B\b|T\b|bn\b|k\b))?(?:[–-]\d[\d.,]*%?)?)/g,(m,ent,num)=>ent?ent:'<span class="num">'+num+'</span>')}
+function richText(t){return hiNum(mdInline(t))}
+function flowHtml(t){const parts=t.split('→').map(x=>x.trim()).filter(Boolean);return '<div class="sx-flow">'+parts.map(x=>'<span class="st">'+richText(x)+'</span>').join('<i>→</i>')+'</div>'}
+function splitLbl(b){let m=b.match(/^\*\*([^*]{1,40}?):\*\*\s*(.*)$/);if(m)return {lbl:m[1].trim(),body:m[2]};m=b.match(/^([A-Z][^:→]{0,30}):\s+(.*)$/);if(m)return {lbl:m[1].trim(),body:m[2]};return {lbl:'',body:b}}
+function bulletKind(b){const l=splitLbl(b).lbl.toLowerCase();if(l==='history'||l.startsWith('history'))return 'hist';if(/^(for me|me\b|my answer|me in)/.test(l))return 'me';if(l==='in one line')return 'lead';return 'idea'}
+function bulletHtml2(b,cls){const {lbl,body}=splitLbl(b);const inner=body.includes('→')?flowHtml(body):richText(body);
+ const showLbl=lbl&&!/^(history|for me|me)$/i.test(lbl);
+ return '<div class="sx-card '+cls+'">'+(showLbl?'<div class="sx-lbl"'+(cls==='me'?' style="color:#ffb37a"':'')+'>'+esc(lbl)+'</div>':'')+inner+'</div>'}
+function bulletHtml(b,cls){let lbl='',body=b;const m=b.match(/^(History|Me|My answer|Me in a [^:]+|Today's echo|Fix[^:]*|Loans[^:]*|Credit cards[^:]*):\s*(.*)$/i);
+ if(m){lbl=m[1];body=m[2]}
+ const inner=body.includes('→')?flowHtml(body):richText(body);
+ return '<div class="sx-card '+cls+'">'+(lbl&&cls===''?'<div class="sx-lbl">'+esc(lbl)+'</div>':'')+(lbl&&cls==='me'&&!/^Me$/i.test(lbl)?'<div class="sx-lbl" style="color:#ffb37a">'+esc(lbl)+'</div>':'')+inner+'</div>'}
+function sessionHtml(si,curText){const ss=parseNotebook(econMd());const se=ss[si];if(!se)return '';const T=parseTitle(se.title);const pal=SX_PAL[si%SX_PAL.length];
+ const ideas=[],hist=[],me=[],lead=[];se.bullets.forEach(b=>{const k=bulletKind(b);(k==='hist'?hist:k==='me'?me:k==='lead'?lead:ideas).push(b)});
+ let h='<div class="sx-head" style="--a1:'+pal[0]+';--a2:'+pal[1]+'"><div class="emo">'+topicEmoji(se.title)+'</div><span class="sx-badge">SESSION '+esc(T.n)+' / '+ss.length+'</span><span class="sx-date">'+esc(T.date)+'</span><div class="sx-title">'+topicEmoji(se.title)+' '+esc(T.topic)+'</div>'+(T.sub?'<div class="sx-sub">+ '+esc(T.sub.replace(/^\+\s*/,''))+'</div>':'')+'</div>';
+ if(lead.length)h+=lead.map(b=>'<div class="sx-lead">'+richText(splitLbl(b).body)+'</div>').join('');
+ if(curText)h+='<div class="sx-quote">'+esc(curText)+'<small>💡 Today\'s insight</small></div>';
+ if(ideas.length)h+='<div class="sx-sec">💡 The ideas</div>'+ideas.map(b=>bulletHtml2(b,'')).join('');
+ if(hist.length)h+='<div class="sx-sec">📜 History</div>'+hist.map(b=>bulletHtml2(b,'hist')).join('');
+ if(me.length)h+='<div class="sx-sec">💼 For you</div>'+me.map(b=>bulletHtml2(b,'me')).join('');
+ h+='<div class="sx-sec">★ Remember</div>'+se.stars.map((t,i)=>'<div class="sx-star'+(t===curText?' cur':'')+'" style="--c:'+STAR_C[i%STAR_C.length]+'"><b class="n">'+pad(i+1)+'</b><div>'+esc(t)+'</div></div>').join('');
+ h+='<div class="sx-nav">'+(si>0?'<button class="btn" data-act="nbSession" data-id="'+(si-1)+'">← Session '+esc(parseTitle(ss[si-1].title).n)+'</button>':'')+'<button class="btn" data-act="nbOpen">📚 All</button>'+(si<ss.length-1?'<button class="btn" data-act="nbSession" data-id="'+(si+1)+'">Session '+esc(parseTitle(ss[si+1].title).n)+' →</button>':'')+'</div>';
+ return h}
 function insightCard(){if(S.settings.insight===false)return '';const ins=todayInsight();if(!ins)return '';
  const short=ins.title.replace(/\s*—.*$/,'');
  return '<div class="insight" data-act="insightOpen"><div class="ih"><span>💡 Today\'s insight · '+esc(short)+'</span><button class="nx" data-act="insightNext">↻</button></div><div class="it">'+esc(ins.text)+'</div></div>'}
@@ -638,10 +695,9 @@ const ACT={
  copyReport:()=>{const txt=reportText(buildReport());const done=()=>toast('📋 Copied — paste it to Claude');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt));else fallbackCopy(txt)},
  insightNext:(id,b,e)=>{e&&e.stopPropagation();const k=todayKey();S.insOff={k:k,n:(S.insOff&&S.insOff.k===k?S.insOff.n:0)+1};save();render()},
- insightOpen:()=>{const ins=todayInsight();if(!ins)return;const se=parseNotebook(econMd())[ins.si];
-  sheet('<h3>📚 '+esc(se.title)+'</h3>'+se.bullets.map(b=>'<div class="nb-b">• '+mdInline(b)+'</div>').join('')+'<div class="lbl">★ Key insights</div>'+se.stars.map(t=>'<div class="nb-s'+(t===ins.text?' cur':'')+'">'+esc(t)+'</div>').join('')+'<button class="btn wide" data-act="closeSheet">Close</button>')},
- nbOpen:()=>{const ss=parseNotebook(econMd());sheet('<h3>📚 Economics notebook</h3><div class="mut">'+ss.length+' sessions · '+insights().length+' insights</div>'+ss.map((se,i)=>'<div class="menu"><button data-act="nbSession" data-id="'+i+'">'+esc(se.title)+' <span class="mut">· '+se.stars.length+' ★</span></button></div>').join('')+'<button class="btn wide" data-act="closeSheet">Close</button>')},
- nbSession:i=>{const se=parseNotebook(econMd())[+i];if(!se)return;sheet('<h3>📚 '+esc(se.title)+'</h3>'+se.bullets.map(b=>'<div class="nb-b">• '+mdInline(b)+'</div>').join('')+'<div class="lbl">★ Key insights</div>'+se.stars.map(t=>'<div class="nb-s">'+esc(t)+'</div>').join('')+'<button class="btn wide" data-act="nbOpen">← All sessions</button>')},
+ insightOpen:()=>{const ins=todayInsight();if(!ins)return;sheet(sessionHtml(ins.si,ins.text));},
+ nbOpen:()=>{const ss=parseNotebook(econMd());sheet('<h3>📚 Economics notebook</h3><div class="mut">'+ss.length+' sessions · '+insights().length+' insights</div><div class="sx-grid">'+ss.map((se,i)=>{const T=parseTitle(se.title),pal=SX_PAL[i%SX_PAL.length];return '<button class="sx-tile" style="--a1:'+pal[0]+';--a2:'+pal[1]+'" data-act="nbSession" data-id="'+i+'"><span class="e">'+topicEmoji(se.title)+'</span><small>SESSION '+esc(T.n)+' · '+se.stars.length+' ★</small><b>'+esc(T.topic)+'</b></button>'}).join('')+'</div><button class="btn wide" data-act="closeSheet">Close</button>')},
+ nbSession:i=>{const el=$('.sheet');sheet(sessionHtml(+i,''));const n=$('.sheet');if(n)n.scrollTop=0},
  nbEdit:()=>{sheet('<h3>✏️ Update notebook</h3><div class="mut">Paste your full updated notebook (same format: “## Session…”, “- ” notes, “★ ” insights). It replaces the old one.</div><textarea id="nbT" rows="14" style="margin-top:10px;font-size:13px">'+esc(econMd())+'</textarea><div class="row"><button class="btn pri" data-act="nbSave">Save</button><button class="btn ghost" data-act="nbReset">Reset to built-in</button></div>')},
  nbSave:()=>{const v=$('#nbT').value;const ss=parseNotebook(v);if(!ss.length){toast('No “## Session” sections found');return}const n=ss.reduce((a,x)=>a+x.stars.length,0);S.econMd=v;delete S.econRemote;save();closeSheet();render();toast('📚 Saved · '+ss.length+' sessions, '+n+' insights')},
  nbReset:()=>{if(!confirm('Go back to the built-in notebook (sessions 1–9)?'))return;delete S.econMd;delete S.econRemote;save();closeSheet();render();toast('Reset')},
