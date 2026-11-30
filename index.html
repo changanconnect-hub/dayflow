@@ -190,6 +190,8 @@ nav button.on span{filter:none;opacity:1}
 .sx-card{background:#1f2147;border-radius:14px;padding:12px 13px;margin-bottom:8px;line-height:1.5;font-size:15px}
 .sx-card.hist{background:#2a2238;border-left:3px solid #c9a227}
 .sx-card.me{background:linear-gradient(135deg,#3a2614,#2b1f3a);border-left:3px solid #ff9f43}
+.sx-card.now{background:#132c3f;border-left:3px solid #4cc9f0}
+.sx-lbl.k-hist{color:#e6c15a}.sx-lbl.k-me{color:#ffb37a}.sx-lbl.k-now{color:#7fd6f5}
 .sx-lbl{font-size:12px;font-weight:700;color:#b9a8ff;margin-bottom:4px}
 .sx-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .sx-flow span.st{background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:6px 9px;font-size:14px;line-height:1.3}
@@ -418,7 +420,10 @@ function hiNum(h){return h.replace(/(&#?\w+;)|(~?[$€£]?\d[\d.,]*(?:\s?(?:%|×
 function richText(t){return hiNum(mdInline(t))}
 function flowHtml(t){const parts=t.split('→').map(x=>x.trim()).filter(Boolean);return '<div class="sx-flow">'+parts.map(x=>'<span class="st">'+richText(x)+'</span>').join('<i>→</i>')+'</div>'}
 function splitLbl(b){let m=b.match(/^\*\*([^*]{1,40}?):\*\*\s*(.*)$/);if(m)return {lbl:m[1].trim(),body:m[2]};m=b.match(/^([A-Z][^:→]{0,30}):\s+(.*)$/);if(m)return {lbl:m[1].trim(),body:m[2]};return {lbl:'',body:b}}
-function bulletKind(b){const l=splitLbl(b).lbl.toLowerCase();if(l==='history'||l.startsWith('history'))return 'hist';if(/^(for me|me\b|my answer|me in)/.test(l))return 'me';if(l==='in one line')return 'lead';return 'idea'}
+function bulletKind(b){const l=splitLbl(b).lbl.toLowerCase();if(l.startsWith('history'))return 'hist';if(/^(for me|me\b|my answer|me in)/.test(l))return 'me';if(l==='in one line')return 'lead';if(/(today|watch|warning|now\b)/.test(l))return 'now';return 'idea'}
+function lblIcon(k,l){l=l.toLowerCase();if(k==='hist')return '📜';if(k==='me')return '💼';if(k==='now')return '📡';if(/chain|how|spiral|vote|works/.test(l))return '⚙️';if(/cause|why/.test(l))return '🔍';if(/fix|ways out|stop|can work/.test(l))return '🛠️';return '💡'}
+function noteCard(b){const k=bulletKind(b);const {lbl,body}=splitLbl(b);const inner=body.includes('→')?flowHtml(body):richText(body);
+ return '<div class="sx-card '+(k==='idea'?'':k)+'">'+(lbl?'<div class="sx-lbl k-'+k+'">'+lblIcon(k,lbl)+' '+esc(lbl)+'</div>':'')+inner+'</div>'}
 function bulletHtml2(b,cls){const {lbl,body}=splitLbl(b);const inner=body.includes('→')?flowHtml(body):richText(body);
  const showLbl=lbl&&!/^(history|for me|me)$/i.test(lbl);
  return '<div class="sx-card '+cls+'">'+(showLbl?'<div class="sx-lbl"'+(cls==='me'?' style="color:#ffb37a"':'')+'>'+esc(lbl)+'</div>':'')+inner+'</div>'}
@@ -431,9 +436,8 @@ function sessionHtml(si,curText){const ss=parseNotebook(econMd());const se=ss[si
  let h='<div class="sx-head" style="--a1:'+pal[0]+';--a2:'+pal[1]+'"><div class="emo">'+topicEmoji(se.title)+'</div><span class="sx-badge">SESSION '+esc(T.n)+' / '+ss.length+'</span><span class="sx-date">'+esc(T.date)+'</span><div class="sx-title">'+topicEmoji(se.title)+' '+esc(T.topic)+'</div>'+(T.sub?'<div class="sx-sub">+ '+esc(T.sub.replace(/^\+\s*/,''))+'</div>':'')+'</div>';
  if(lead.length)h+=lead.map(b=>'<div class="sx-lead">'+richText(splitLbl(b).body)+'</div>').join('');
  if(curText)h+='<div class="sx-quote">'+esc(curText)+'<small>💡 Today\'s insight</small></div>';
- if(ideas.length)h+='<div class="sx-sec">💡 The ideas</div>'+ideas.map(b=>bulletHtml2(b,'')).join('');
- if(hist.length)h+='<div class="sx-sec">📜 History</div>'+hist.map(b=>bulletHtml2(b,'hist')).join('');
- if(me.length)h+='<div class="sx-sec">💼 For you</div>'+me.map(b=>bulletHtml2(b,'me')).join('');
+ const body=se.bullets.filter(b=>bulletKind(b)!=='lead');
+ if(body.length)h+='<div class="sx-sec">📝 Notes</div>'+body.map(noteCard).join('');
  h+='<div class="sx-sec">★ Remember</div>'+se.stars.map((t,i)=>'<div class="sx-star'+(t===curText?' cur':'')+'" style="--c:'+STAR_C[i%STAR_C.length]+'"><b class="n">'+pad(i+1)+'</b><div>'+esc(t)+'</div></div>').join('');
  h+='<div class="sx-nav">'+(si>0?'<button class="btn" data-act="nbSession" data-id="'+(si-1)+'">← Session '+esc(parseTitle(ss[si-1].title).n)+'</button>':'')+'<button class="btn" data-act="nbOpen">📚 All</button>'+(si<ss.length-1?'<button class="btn" data-act="nbSession" data-id="'+(si+1)+'">Session '+esc(parseTitle(ss[si+1].title).n)+' →</button>':'')+'</div>';
  return h}
