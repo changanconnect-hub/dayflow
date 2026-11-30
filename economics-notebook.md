@@ -158,6 +158,7 @@
 ★ **In a recession, cash isn't just safety. It's the power to buy what others are forced to sell.**
 
 ★ **Businesses don't win recessions by growing. They win by surviving while others don't.**
+
 ## Session 10 — 30 Nov 2026: Government Debt
 
 - Deficit = this year's overspending. Debt = all past deficits added up.
