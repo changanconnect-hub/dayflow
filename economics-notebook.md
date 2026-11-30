@@ -158,3 +158,32 @@
 ★ **In a recession, cash isn't just safety. It's the power to buy what others are forced to sell.**
 
 ★ **Businesses don't win recessions by growing. They win by surviving while others don't.**
+## Session 10 — 30 Nov 2026: Government Debt
+
+- Deficit = this year's overspending. Debt = all past deficits added up.
+- US: ~$40T debt (~100% of GDP), ~$5.6T yearly taxes, ~$1.05T net interest (~1 in 5 tax dollars).
+- Governments roll debt over instead of repaying. What matters is debt-to-GDP, and growth vs interest rate.
+- Japan ~250% of GDP and fine (own currency, own lenders). Greece ~130% and collapsed (euro it can't print).
+- Ways out: growth (painless), inflation + low rates ("financial repression," post-WWII US), cuts and taxes (unpopular).
+- Bonds: price down = interest up. Lenders don't coordinate. They all sell on the same news, and new borrowing must match the market rate.
+- UK 2022: unfunded tax cuts → bond selloff → pound record low → pension doom loop → BoE bought bonds → Truss out after 49 days.
+- Unstopped spiral: weak currency → inflation → higher rates → recession → bigger deficit → less trust → austerity or IMF (UK 1976).
+- Stop it: a big buyer promises "whatever it takes" (Draghi 2012) + a gradual, credible plan + fix the cause. Best: build trust before trouble.
+
+★ **A country's debt is dangerous not when it's big, but when interest grows faster than the economy.**
+
+★ **A country that borrows in its own currency can always pay, but may pay with inflation. A country that borrows in someone else's currency can go broke.**
+
+★ **Governments rarely repay debt. They grow out of it, or inflate it away, and savers quietly pay the bill.**
+
+★ **A government can ignore its voters for years, but its lenders can punish it in days.**
+
+★ **Markets don't conspire. They panic together because they read the same news.**
+
+★ **When many people sell a bond, its interest rate rises automatically. That's how lenders "vote."**
+
+★ **Old bonds changing hands don't cost the government anything. But they set the price of every new pound it borrows.**
+
+★ **A debt crisis is a spiral: lost trust raises the cost of debt, and the higher cost destroys more trust.**
+
+★ **Trust is cheap to keep and very expensive to rebuild. The best crisis policy is the one you set up before the crisis.**
