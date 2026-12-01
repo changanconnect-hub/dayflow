@@ -195,3 +195,21 @@
 ★ **A debt crisis is a spiral: lost trust raises the cost of debt, and the higher cost destroys more trust.**
 
 ★ **Trust is cheap to keep and very expensive to rebuild. The best crisis policy is the one you set up before the crisis.**
+
+## Session 11 — 01 Dec 2026: Compound Interest (+ Rule of 72)
+
+- **In one line:** Money that earns interest on its interest grows slowly at first, then very fast.
+- **How it works:** 1,000 AZN at 10% → 1,100 → 1,210 → 1,331 → after 30 years ~17,400.
+- **Rule of 72:** 72 ÷ rate = years to double. 6% → 12 years. 10% → ~7 years.
+- **Why 72:** The exact number is ~69, but 72 fits everyday rates better and divides easily in your head.
+- **Works both ways:** Savings double, prices double (5.6% inflation → ~13 years), debt doubles too.
+- **History:** Warren Buffett made most of his wealth after age 60. Not more skill, just more time compounding.
+- **For me:** A supplier's "pay later, +3% a month" is ~43% a year and doubles in ~2 years. Pay now, unless that money earns more than 3% a month.
+
+★ **Compound interest is slow at first and unstoppable later. Time matters more than the rate.**
+
+★ **Divide 72 by the rate, and you know how fast your money, your prices or your debt will double.**
+
+★ **Compounding works in both directions: it builds savings, and it builds debt just as fast.**
+
+★ **The Rule of 72 is a shortcut, not magic: it's most accurate for everyday rates, and always close enough to decide.**
