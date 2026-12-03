@@ -213,3 +213,26 @@
 ★ **Compounding works in both directions: it builds savings, and it builds debt just as fast.**
 
 ★ **The Rule of 72 is a shortcut, not magic: it's most accurate for everyday rates, and always close enough to decide.**
+
+## Session 12 — 03 Dec 2026: Central Banks and QE
+
+- **In one line:** When interest rates hit zero, the central bank creates new money to buy bonds. That's QE, and it lifts the economy by lifting asset prices.
+- **The 4 tools:** Interest rate. QE and QT. Lender of last resort in a panic. Words (telling markets what's coming).
+- **How it works:** Central bank types new money into banks' accounts → buys bonds → bond prices rise → interest rates fall → loans get cheaper → investors forced into stocks and houses → prices rise → people feel richer and spend.
+- **Why rates fall:** A bond pays a fixed $5 a year. If its price rises from $100 to $125, the buyer earns only 4% instead of 5%.
+- **Why stocks and houses rise:** A pension fund promised 5% a year. After QE, safe bonds pay too little, so it must buy riskier things. Thousands doing this push prices up.
+- **QT:** The reverse. Bonds expire, the money disappears, rates drift up.
+- **History:** Japan invented QE in 2001. The Fed went from under $1 trillion (2007) to ~$9 trillion (2022), then shrank ~$2.2 trillion until QT ended in Dec 2025.
+- **Today:** The Fed holds ~$6.7 trillion. New Chair Warsh wants it smaller, but carefully.
+- **Who won and lost:** Owners of houses and stocks won. Renters and savers lost, because rents rose with house prices. But without QE, the poor would have lost their jobs.
+- **For me:** Fed QE → weaker dollar → weaker manat vs yuan → my China goods cost more. QT does the opposite.
+
+★ **When interest rates hit zero, central banks don't stop. They start creating money.**
+
+★ **QE lifts the economy by lifting asset prices, so it helps those who own assets most.**
+
+★ **Money created in a crisis is easy to add and hard to take back.**
+
+★ **A policy isn't fair or unfair alone. Ask "compared to what?" Doing nothing can hurt the poor far more.**
+
+★ **QE saves the economy through asset prices, so it helps asset owners first. Fairness needs other tools beside it.**
