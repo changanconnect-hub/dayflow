@@ -236,3 +236,28 @@
 ★ **A policy isn't fair or unfair alone. Ask "compared to what?" Doing nothing can hurt the poor far more.**
 
 ★ **QE saves the economy through asset prices, so it helps asset owners first. Fairness needs other tools beside it.**
+
+## Session 13 — 04 Dec 2026: Banks (+ bank runs)
+
+- **In one line:** Banks don't keep your money. They lend it out, and every loan creates new money.
+- **How it works:** I deposit 1,000 AZN → bank keeps ~10%, lends 900 → borrower spends it → it's deposited in another bank → that bank lends 810 → one deposit supports thousands.
+- **Why it creates money:** I can still spend my 1,000, and the borrower can spend 900. Most money in the world is bank deposits made by lending (UK: ~97%).
+- **The timing problem:** A bank promises my money any day, but has lent it for years. Fine, unless everyone comes at once.
+- **The chain:** Rumour → people rush to be first → cash runs out in hours → even a healthy bank collapses.
+- **What stops runs:** Deposit insurance (no reason to rush), the central bank lending cash, rules forcing owners to put in their own money.
+- **History:** US 1930–33, thousands of banks failed, and deposit insurance was born. Azerbaijan 2015–16, many banks closed after the manat fell. SVB 2023: ~$42 billion requested in one day, closed in under 48 hours.
+- **Today:** Azerbaijan insures deposits up to 100,000 manat, but only if the rate is at most 12% (manat) or 2.5% (foreign currency).
+- **100% cash banks?:** No lending → no new money, higher loan rates, lending moves to unregulated places. The US rejected it in 1933, and Swiss voters rejected it in 2018.
+- **For me:** Keep under 100,000 manat per bank. A too-good rate is a warning. My customers' installment cards depend on bank lending too.
+
+★ **Banks don't store money. They create it, every time they make a loan.**
+
+★ **A bank borrows for a day and lends for years. It's safe only while people don't all come at once.**
+
+★ **A bank run is fear that proves itself right. Deposit insurance works by removing the reason to run.**
+
+★ **A deposit rate that looks too good is the bank telling you it needs your money badly.**
+
+★ **Ban a risky activity in one place, and it often moves somewhere less watched.**
+
+★ **Society doesn't choose between safe banks and useful banks. It keeps lending, and adds insurance and rules to make it safe enough.**
