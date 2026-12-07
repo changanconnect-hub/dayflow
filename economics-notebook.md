@@ -290,3 +290,32 @@
 ★ **Interest is cheap to show. A deposit is real demand.**
 
 ★ **When buyers can't see your honesty, lower their risk and show proof they can check.**
+
+## Session 15 — 08 Dec 2026: Poverty Traps (+ how people escape)
+
+- **In one line:** Being poor is expensive. It makes you pay more, risk less and plan less, which keeps you poor. But over a billion people have still escaped.
+- **The chain:** No savings → a shock → borrow from the most expensive lender → interest eats every paycheck → even less to save.
+- **Why poor loans cost most:** No salary record, no house, nothing a lender can check, so only very expensive lenders say yes.
+- **Poverty premium:** Buying small amounts, paying fees, buying cheap things twice. Every small extra cost eats the savings.
+- **Why no risks:** A good bet can still fail, and without savings one failure means the family doesn't eat.
+- **Scarcity:** Indian farmers scored worse on thinking tests before harvest than after. Money worry fills the mind.
+- **Wealth vs wages:** Invested money compounds; wages don't. So owners pull ahead over time.
+- **Ways out:** Steady jobs, skills, cheap tools (phones, internet), cash transfers (Kenya: families invested it). Microloans helped less than hoped.
+- **History:** 1950 ~60% in extreme poverty → 2025 ~10%. China's 1978 reforms were the biggest escape. 1990: 2.3 billion poor → 2025: ~830 million.
+- **Today:** Progress has stalled at ~10% (~826 million in 2026). ~7 in 10 of the poorest now live in sub-Saharan Africa.
+- **Best tested fix:** "Graduation" programs: one asset + training + small cash support. Lasting gains in 6 countries.
+- **For me:** Keep a buffer so a surprise never becomes 45% card debt. Debt for stock that sells fast can be a ladder; debt for daily life is a trap.
+
+★ **Being poor is expensive: the less you have, the more you pay for money, food and mistakes.**
+
+★ **The poor avoid risks not because they're unwise, but because one failure costs too much.**
+
+★ **Wealth compounds and wages don't. That's why money pulls ahead of work.**
+
+★ **Most escapes from poverty came from steady jobs and skills, not from luck or loans.**
+
+★ **For many poor families, the missing piece isn't effort. It's starting capital.**
+
+★ **One big bet can fail completely. Many small bets in many hands rarely all fail at once.**
+
+★ **Poverty has several causes at once, so the strongest fixes combine capital, skills and time.**
