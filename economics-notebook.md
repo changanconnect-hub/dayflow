@@ -261,3 +261,32 @@
 ★ **Ban a risky activity in one place, and it often moves somewhere less watched.**
 
 ★ **Society doesn't choose between safe banks and useful banks. It keeps lending, and adds insurance and rules to make it safe enough.**
+
+## Session 14 — 06 Dec 2026: The Economics of a Small Business (+ trust and deposits)
+
+- **In one line:** A small business lives on three numbers: what each sale really earns, what you pay every month no matter what, and how much cash is stuck in stock.
+- **Two kinds of costs:** Variable costs come only with a sale (the bike, the ad). Fixed costs come every month (rent, salaries, loans).
+- **What a sale really earns:** Price − product cost − ad and delivery. A 1,300 bike that cost 950 + 50 earns 300.
+- **Break-even:** Fixed costs ÷ what each sale earns. 200 from home → under 1 bike a month. 1,900 with showroom + worker → 7 bikes a month.
+- **The chain:** Higher fixed costs → more sales needed → good months better, bad months worse → less freedom.
+- **Cash:** 10 bikes = ~9,500 paid upfront. If they sell slowly, profit is real but cash is stuck. Most small businesses die from running out of cash.
+- **Cheap experiments:** Test demand first: photos and ads, small batches, deposits.
+- **History:** In the US, ~1 in 5 new businesses closes in year 1, ~half within 5 years. Spanx started with $5,000 while keeping a day job. Dropbox tested with a video.
+- **Trust problem:** Buyers can't see my honesty. Fix: small refundable deposit, card payment with a receipt, proof (invoice, photos, tracking), ask only once shipped, pre-order discount.
+- **For me:** Sell from home. Real risks: the 2–3 month wait and cash stuck in stock. Switch to a 400–500 AZN place only when sales are steady (e.g. 4–5 bikes a month for 3 months).
+
+★ **Sales show how busy you are. What each sale earns shows whether it's worth it.**
+
+★ **Every fixed cost raises the number of sales you need before you earn anything.**
+
+★ **Low fixed costs are what buy a business owner's freedom.**
+
+★ **Businesses rarely die from low profit. They die from running out of cash.**
+
+★ **Make failures cheap, so you can afford enough of them to find what works.**
+
+★ **Fixed costs aren't always a trap. They're a trap when sales are uncertain.**
+
+★ **Interest is cheap to show. A deposit is real demand.**
+
+★ **When buyers can't see your honesty, lower their risk and show proof they can check.**
