@@ -38,6 +38,9 @@ label input,label textarea,label select{margin-top:4px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 4px 12px}
 .hello{font-size:24px;font-weight:800}
 .date{color:var(--mut);font-size:14px;margin-top:2px}
+.daynav{display:flex;align-items:center;gap:6px}
+.dn{border:0;background:#ffffff14;color:#fff;border-radius:9px;width:30px;height:28px;font-size:18px;font-weight:800;line-height:1}
+.dn:disabled{opacity:.25}
 .prog{text-align:right}
 .prog b{font-size:22px}
 .bar{height:8px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:4px 0 14px}
@@ -270,18 +273,20 @@ const pad=n=>String(n).padStart(2,'0');
 const hm=m=>{m=Math.round(m);m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
 const toMin=s=>{const p=String(s||'0:0').split(':').map(Number);return (p[0]||0)*60+(p[1]||0)};
 const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const todayKey=()=>dk(new Date());
+const dayEnd=()=>{const v=(typeof S!=='undefined'&&S&&S.settings&&S.settings.dayEnd!=null)?+S.settings.dayEnd:240;return v};
+const todayKey=()=>dk(new Date(Date.now()-dayEnd()*60000));
 const keyAdd=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
 const dowOf=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getDay()};
-const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const nowMin=()=>{const d=new Date();const m=d.getHours()*60+d.getMinutes();return m<dayEnd()?m+1440:m};
+const inMin=str=>{const m=toMin(str);return m<dayEnd()?m+1440:m};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDur=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m'};
 const fmtDate=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})};
 const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):pad(m))+':'+pad(x)};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const planKey=()=>new Date().getHours()<4?todayKey():keyAdd(todayKey(),1);
-const reviewKey=()=>new Date().getHours()<4?keyAdd(todayKey(),-1):todayKey();
+const planKey=()=>keyAdd(todayKey(),1);
+const reviewKey=()=>todayKey();
 const daysLabel=d=>{const s=[...d].sort().join();if(s==='0,1,2,3,4,5,6')return 'Every day';if(s==='1,2,3,4,5')return 'Mon–Fri';if(s==='0,6')return 'Weekends';return [1,2,3,4,5,6,0].filter(i=>d.includes(i)).map(i=>DOWS[i]).join(' ')};
 
 /* ---------- state ---------- */
@@ -289,11 +294,11 @@ function fresh(){return {v:1,template:JSON.parse(JSON.stringify(DEFAULT_TEMPLATE
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.template)){s.days=s.days||{};s.notes=s.notes||[];s.settings=Object.assign({sound:true,vibrate:true,awake:true,bs:15,bl:30},s.settings||{});return s}}catch(e){}return fresh()}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ Could not save')}}
-let TAB='today',CTX=null,NF={area:'all',q:''};
+let VIEWKEY=null,TAB='today',CTX=null,NF={area:'all',q:''};
 
-function buildDay(k){const dow=dowOf(k);return {tasks:S.template.filter(t=>t.days.includes(dow)).map(t=>({id:uid(),tpl:t.id,emoji:t.emoji,name:t.name,color:t.color,start:toMin(t.start),planStart:toMin(t.start),dur:+t.dur||10,timer:+t.timer||0,fixed:!!t.fixed,status:'todo',note:''})).sort((a,b)=>a.start-b.start),focus:'',review:'',mood:'',locked:false}}
+function buildDay(k){const dow=dowOf(k);return {tasks:S.template.filter(t=>t.days.includes(dow)).map(t=>({id:uid(),tpl:t.id,emoji:t.emoji,name:t.name,color:t.color,start:inMin(t.start),planStart:inMin(t.start),dur:+t.dur||10,timer:+t.timer||0,fixed:!!t.fixed,status:'todo',note:''})).sort((a,b)=>a.start-b.start),focus:'',review:'',mood:'',locked:false}}
 function day(k){if(!S.days[k]){S.days[k]=buildDay(k);save()}return S.days[k]}
-function findTask(id){const tk=todayKey();const keys=[tk,keyAdd(tk,-1),keyAdd(tk,1),planKey()];for(const k of keys){const d=S.days[k];if(!d)continue;const t=d.tasks.find(x=>x.id===id);if(t)return {k,d,t}}return null}
+function findTask(id){const tk=todayKey();const keys=[tk,keyAdd(tk,-1),keyAdd(tk,1),planKey()];if(VIEWKEY)keys.unshift(VIEWKEY);for(let i=2;i<=7;i++)keys.push(keyAdd(tk,-i));for(const k of keys){const d=S.days[k];if(!d)continue;const t=d.tasks.find(x=>x.id===id);if(t)return {k,d,t}}return null}
 function findRunning(){const tk=todayKey();for(const k of [tk,keyAdd(tk,-1)]){const d=S.days[k];if(!d)continue;const t=d.tasks.find(x=>x.status==='running');if(t)return {k,d,t}}return null}
 
 /* ---------- smart re-planning ---------- */
@@ -521,7 +526,8 @@ function vReport(){
 
 /* ================= VIEWS ================= */
 function vToday(){
- const k=todayKey(),d=day(k),now=nowMin();
+ const tk0=todayKey();if(VIEWKEY&&(VIEWKEY>=tk0||VIEWKEY<keyAdd(tk0,-7)))VIEWKEY=null;
+ const k=VIEWKEY||tk0,isToday=k===tk0,d=day(k),now=isToday?nowMin():-1;
  const tasks=[...d.tasks].sort((a,b)=>a.start-b.start);
  const active=tasks.filter(t=>t.status!=='skipped'),done=active.filter(t=>t.status==='done').length;
  const pct=active.length?Math.round(done/active.length*100):0;
@@ -529,7 +535,8 @@ function vToday(){
  const next=tasks.find(t=>t.status==='todo'&&t.start+t.dur>=now)||tasks.find(t=>t.status==='todo');
  const yk=keyAdd(k,-1);
  let hero='';
- if(run){hero='<div class="hero run" style="--c:'+run.color+'"><div class="ringbox">'+ringSvg(run.color)+'<div class="tmr" id="tmr">--:--</div></div><div class="hinfo"><div class="hlabel">'+(run.timer?'Session timer':'Stopwatch')+'</div><div class="htitle">'+run.emoji+' '+esc(run.name)+'</div><div class="hsub">Started '+hm(run.actualStart)+(run.timer?' · '+run.timer+' min session':'')+'</div>'+(run.note?'<div class="tnote">📝 '+esc(run.note)+'</div>':'')+'<div class="row"><button class="btn ok" data-act="finish" data-id="'+run.id+'">✓ Finish</button><button class="btn" data-act="plus5" data-id="'+run.id+'">+5m</button><button class="btn ghost" data-act="cancelRun" data-id="'+run.id+'">✕</button></div></div></div>'}
+ if(!isToday){hero='<div class="banner" style="border-color:#ffb703;background:#3a2e10"><span>✏️ Editing '+fmtDate(k)+'. Tap ✓ to log what you did.</span><button class="btn" data-act="dayToday">Today</button></div>'}
+ else if(run){hero='<div class="hero run" style="--c:'+run.color+'"><div class="ringbox">'+ringSvg(run.color)+'<div class="tmr" id="tmr">--:--</div></div><div class="hinfo"><div class="hlabel">'+(run.timer?'Session timer':'Stopwatch')+'</div><div class="htitle">'+run.emoji+' '+esc(run.name)+'</div><div class="hsub">Started '+hm(run.actualStart)+(run.timer?' · '+run.timer+' min session':'')+'</div>'+(run.note?'<div class="tnote">📝 '+esc(run.note)+'</div>':'')+'<div class="row"><button class="btn ok" data-act="finish" data-id="'+run.id+'">✓ Finish</button><button class="btn" data-act="plus5" data-id="'+run.id+'">+5m</button><button class="btn ghost" data-act="cancelRun" data-id="'+run.id+'">✕</button></div></div></div>'}
  else if(next){const diff=next.start-now;const when=diff>0?'in '+fmtDur(diff):diff>-next.dur?'now':'late by '+fmtDur(-diff);
   const isPlan=next.tpl==='plan';
   hero='<div class="hero" style="--c:'+next.color+'"><div class="hlabel">Next up · '+hm(next.start)+' ('+when+')</div><div class="htitle big">'+next.emoji+' '+esc(next.name)+'</div>'+(next.note?'<div class="tnote">📝 '+esc(next.note)+'</div>':'')+'<div class="row"><button class="btn pri big" data-act="'+(isPlan?'goTomorrow':'start')+'" data-id="'+next.id+'">'+(isPlan?'🌙 Plan tomorrow':'▶ Start'+(next.timer?' · '+next.timer+' min':''))+'</button><button class="btn" data-act="doneManual" data-id="'+next.id+'">✓ Already did it</button></div></div>'}
@@ -542,25 +549,26 @@ function vToday(){
  let q;
  if(S.quick){q='<div class="quick"><span>⏱</span><span class="qt" id="qtmr">--:--</span><span class="mut">'+esc(S.quick.label||'Quick timer')+'</span><span style="flex:1"></span><button class="q" data-act="quickStop">Stop</button></div>'}
  else{q='<div class="quick"><span>⏱ Timer</span><span style="flex:1"></span>'+[10,20,30,45].map(m=>'<button class="q" data-act="quick" data-id="'+m+'">'+m+'m</button>').join('')+'<button class="q" data-act="quick" data-id="custom">…</button></div>'}
- return '<div class="top"><div><div class="hello">'+greet()+'</div><div class="date">'+fmtDate(k)+'</div></div><div class="prog"><b>'+done+'/'+active.length+'</b><div class="mut">done</div></div></div>'+
+ return '<div class="top"><div><div class="hello">'+greet()+'</div><div class="date daynav"><button class="dn" data-act="dayPrev"'+(k<=keyAdd(tk0,-7)?' disabled':'')+'>‹</button><span data-act="dayToday">'+fmtDate(k)+(isToday?'':' · <b style="color:#ffb703">past</b>')+'</span>'+(isToday?'':'<button class="dn" data-act="dayNext">›</button>')+'</div></div><div class="prog"><b>'+done+'/'+active.length+'</b><div class="mut">done</div></div></div>'+
  '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
- insightCard()+(d.focus?'<div class="focus">🎯 <b>Today\'s focus:</b> '+esc(d.focus)+'</div>':'')+planBanner+bkBanner+hero+missedCard()+q+
- '<div class="tlh"><b>Timeline</b><span>'+(late?'<button class="link" data-act="replanNow">↻ Re-plan from now</button>':'')+'<button class="link" data-act="addToday">+ Add</button></span></div>'+
- (tasks.length?tasks.map(t=>taskRow(t,now,t.tpl&&S.template.find(x=>x.id===t.tpl)&&hState(yk,S.template.find(x=>x.id===t.tpl),k)==='miss')).join(''):'<div class="empty">Nothing planned today. Tap “+ Add”.</div>');
+ insightCard()+(d.focus?'<div class="focus">🎯 <b>Today\'s focus:</b> '+esc(d.focus)+'</div>':'')+(isToday?planBanner+bkBanner:'')+hero+(isToday?missedCard()+q:'')+
+ '<div class="tlh"><b>Timeline</b><span>'+(isToday&&late?'<button class="link" data-act="replanNow">↻ Re-plan from now</button>':'')+'<button class="link" data-act="addToday">+ Add</button></span></div>'+
+ (tasks.length?tasks.map(t=>taskRow(t,now,isToday,t.tpl&&S.template.find(x=>x.id===t.tpl)&&hState(yk,S.template.find(x=>x.id===t.tpl),k)==='miss')).join(''):'<div class="empty">Nothing planned today. Tap “+ Add”.</div>');
 }
-function taskRow(t,now,missedY){
- const late=t.status==='todo'&&t.start+t.dur<now;
+function taskRow(t,now,isToday,missedY){
+ const late=isToday&&t.status==='todo'&&t.start+t.dur<now;
  const time=t.status==='done'?hm(t.actualStart)+'–'+hm(t.actualEnd)+' · '+fmtDur(t.actualEnd-t.actualStart):hm(t.start)+'–'+hm(t.start+t.dur)+' · '+fmtDur(t.dur);
  const chips=[];
  if(t.timer&&t.status!=='done')chips.push('⏱'+t.timer+'m');
  if(t.fixed)chips.push('📌');
  if(t.status==='todo'&&t.planStart!=null&&t.start!==t.planStart)chips.push('<span class="chip mv">↻ was '+hm(t.planStart)+'</span>');
  if(late)chips.push('<span class="chip late">late</span>');
- if(missedY&&t.status==='todo')chips.push('<span class="chip warn">missed yesterday · never miss twice!</span>');
+ if(isToday&&missedY&&t.status==='todo')chips.push('<span class="chip warn">missed yesterday · never miss twice!</span>');
  if(t.status==='done')chips.push('<span class="chip okc">done</span>');
  if(t.status==='skipped')chips.push('<span class="chip">skipped</span>');
  let acts='';
- if(t.status==='todo')acts=t.tpl==='plan'?'<button class="ib go" data-act="goTomorrow">🌙</button>':'<div class="acts"><button class="ib go" data-act="start" data-id="'+t.id+'">▶</button><button class="ib chk" data-act="doneManual" data-id="'+t.id+'">✓</button></div>';
+ if(t.status==='todo'&&!isToday)acts='<div class="acts"><button class="ib chk" data-act="doneManual" data-id="'+t.id+'">✓</button></div>';
+ else if(t.status==='todo')acts=t.tpl==='plan'?'<button class="ib go" data-act="goTomorrow">🌙</button>':'<div class="acts"><button class="ib go" data-act="start" data-id="'+t.id+'">▶</button><button class="ib chk" data-act="doneManual" data-id="'+t.id+'">✓</button></div>';
  else if(t.status==='running')acts='<span class="livedot"></span>';
  else if(t.status==='done')acts='<span class="donemark">✓</span>';
  return '<div class="task '+t.status+(late?' late':'')+'" style="--c:'+t.color+'"><div class="tcol">'+hm(t.status==='done'?t.actualStart:t.start)+'</div><div class="tbox"><div class="tbody" data-act="menu" data-id="'+t.id+'"><div class="tname">'+t.emoji+' '+esc(t.name)+'</div><div class="tmeta"><span>'+time+'</span>'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div>'+(t.note?'<div class="tnote">📝 '+esc(t.note)+'</div>':'')+'</div>'+acts+'</div></div>';
@@ -626,6 +634,7 @@ function vPlan(){
  '<label class="tog"><input type="checkbox" data-bind="set_sound"'+(st.sound?' checked':'')+'> Sound when a timer ends</label>'+
  '<label class="tog"><input type="checkbox" data-bind="set_vibrate"'+(st.vibrate?' checked':'')+'> Vibrate</label>'+
  '<label class="tog"><input type="checkbox" data-bind="set_awake"'+(st.awake?' checked':'')+'> Keep screen on while a timer runs</label>'+
+ '<label>🌙 My day ends at<select data-bind="set_dayend">'+[0,60,120,180,240,300,360].map(m=>'<option value="'+m+'"'+((st.dayEnd==null?240:+st.dayEnd)===m?' selected':'')+'>'+hm(m)+'</option>').join('')+'</select></label><div class="hint">Things you do after midnight, until this time, still count for the same day.</div>'+
  '<div class="grid2" style="margin-top:6px"><label>☕ Break after short tasks (min)<input type="number" inputmode="numeric" min="0" data-bind="set_bs" value="'+(st.bs==null?15:st.bs)+'"></label><label>☕ Break after 1h+ tasks (min)<input type="number" inputmode="numeric" min="0" data-bind="set_bl" value="'+(st.bl==null?30:st.bl)+'"></label></div><div class="hint">Used when the app moves tasks for you.</div>'+
  '<div class="row"><button class="btn" data-act="testSound">🔊 Test sound</button>'+(np==='granted'?'<span class="mut">🔔 Notifications on</span>':np==='unsupported'?'':'<button class="btn" data-act="notifPerm">🔔 Allow notifications</button>')+'</div>'+
  '<div class="hint">Tip: the alarm is loudest with the app open. Keep-screen-on makes that easy. If you leave the app, the time is still counted correctly.</div></div>'+
@@ -671,8 +680,8 @@ function finishModal(id){
  '<button class="btn pri wide" data-act="finCustom">Save real time</button>');
 }
 function manualModal(id){
- const f=findTask(id);if(!f)return;const t=f.t;CTX={id:id};const n=nowMin();
- const s=t.status==='done'?t.actualStart:Math.min(t.start,Math.max(0,n-t.dur)),e=t.status==='done'?t.actualEnd:Math.min(n,s+t.dur);
+ const f=findTask(id);if(!f)return;const t=f.t;CTX={id:id};const isT=f.k===todayKey();const n=isT?nowMin():t.start+t.dur;
+ const s=t.status==='done'?t.actualStart:(isT?Math.min(t.start,Math.max(0,n-t.dur)):t.start),e=t.status==='done'?t.actualEnd:(isT?Math.min(n,s+t.dur):s+t.dur);
  sheet('<h3>'+t.emoji+' '+esc(t.name)+'</h3><div class="mut">When did you do it?</div><div class="grid2"><label>Started<input type="time" id="fS" value="'+hm(s)+'"></label><label>Finished<input type="time" id="fE" value="'+hm(e)+'"></label></div>'+
  '<div class="chips">'+[10,15,20,30,45,60,90].map(m=>'<button class="chipb" data-act="took" data-id="'+m+'">took '+m+'m</button>').join('')+'</div>'+
  '<button class="btn ok wide big" data-act="saveManual">✓ Save</button>');
@@ -705,7 +714,10 @@ const ACT={
  nbEdit:()=>{sheet('<h3>✏️ Update notebook</h3><div class="mut">Paste your full updated notebook (same format: “## Session…”, “- ” notes, “★ ” insights). It replaces the old one.</div><textarea id="nbT" rows="14" style="margin-top:10px;font-size:13px">'+esc(econMd())+'</textarea><div class="row"><button class="btn pri" data-act="nbSave">Save</button><button class="btn ghost" data-act="nbReset">Reset to built-in</button></div>')},
  nbSave:()=>{const v=$('#nbT').value;const ss=parseNotebook(v);if(!ss.length){toast('No “## Session” sections found');return}const n=ss.reduce((a,x)=>a+x.stars.length,0);S.econMd=v;delete S.econRemote;save();closeSheet();render();toast('📚 Saved · '+ss.length+' sessions, '+n+' insights')},
  nbReset:()=>{if(!confirm('Go back to the built-in notebook (sessions 1–9)?'))return;delete S.econMd;delete S.econRemote;save();closeSheet();render();toast('Reset')},
- tab:id=>{TAB=id;closeSheet();render();window.scrollTo(0,0)},
+ dayPrev:()=>{const tk=todayKey();const k=VIEWKEY||tk;if(k<=keyAdd(tk,-7))return;VIEWKEY=keyAdd(k,-1);render()},
+ dayNext:()=>{const tk=todayKey();const k=VIEWKEY||tk;const n=keyAdd(k,1);VIEWKEY=n>=tk?null:n;render()},
+ dayToday:()=>{VIEWKEY=null;render()},
+ tab:id=>{if(id==='today'&&TAB==='today')VIEWKEY=null;TAB=id;closeSheet();render();window.scrollTo(0,0)},
  goTomorrow:()=>ACT.tab('tomorrow'),
  closeSheet:()=>closeSheet(),
  dismissAlarm:()=>stopAlarm(),
@@ -717,19 +729,19 @@ const ACT={
   save();keepAwake(true);render();window.scrollTo({top:0,behavior:'smooth'});toast('▶ Go! '+(t.timer?t.timer+' min on the clock':'Stopwatch running')+(moved?' · re-planned '+moved:''))},
  finish:id=>{closeSheet();finishModal(id)},
  finNow:()=>{const f=findTask(CTX.id);if(f)complete(f,f.t.actualStart,nowMin())},
- finCustom:()=>{const f=findTask(CTX.id);if(f)complete(f,toMin($('#fS').value),toMin($('#fE').value))},
- saveManual:()=>{const f=findTask(CTX.id);if(f)complete(f,toMin($('#fS').value),toMin($('#fE').value))},
- took:id=>{const s=toMin($('#fS').value);$('#fE').value=hm(s+(+id))},
+ finCustom:()=>{const f=findTask(CTX.id);if(f)complete(f,inMin($('#fS').value),inMin($('#fE').value))},
+ saveManual:()=>{const f=findTask(CTX.id);if(f)complete(f,inMin($('#fS').value),inMin($('#fE').value))},
+ took:id=>{const s=inMin($('#fS').value);$('#fE').value=hm(s+(+id))},
  doneManual:id=>{closeSheet();manualModal(id)},
  plus5:id=>{const f=findTask(id);if(!f)return;f.t.timer=(f.t.timer||0)+5;f.t.dur=Math.max(f.t.dur,f.t.timer);f.t.alarmed=false;save();stopAlarm();render();toast('+5 minutes')},
  cancelRun:id=>{closeSheet();const f=findTask(id);if(!f)return;if(!confirm('Cancel this session? It goes back to to-do.'))return;f.t.status='todo';delete f.t.runTs;f.t.alarmed=false;save();stopAlarm();keepAwake(needAwake());render()},
  menu:id=>{const f=findTask(id);if(!f)return;const t=f.t;CTX={id:id};const o=[];
-  if(t.status==='todo'){o.push(['start','▶ Start now'],['doneManual','✓ I already did it — log the time'],['moveNow','⏩ Move to now'],['skip','😴 Skip today'])}
+  const past=f.k<todayKey();if(t.status==='todo'){if(!past)o.push(['start','▶ Start now']);o.push(['doneManual','✓ I did it — log the time']);if(!past)o.push(['moveNow','⏩ Move to now']);o.push(['skip',past?'😴 Mark skipped':'😴 Skip today'])}
   if(t.status==='running')o.push(['finish','✓ Finish'],['cancelRun','✕ Cancel session'])
   if(t.status==='done')o.push(['doneManual','🕒 Change logged time'],['undo','↩ Undo done'])
   if(t.status==='skipped')o.push(['unskip','↩ Un-skip'])
   if(t.status==='todo'||t.status==='skipped')o.push(['swapPick','🔁 Replace with another activity']);
-  o.push(['editDay','✏️ Edit time / timer / note'],['noteFor','💡 Save an idea for this'],['removeTask','🗑 Remove from today']);
+  o.push(['editDay','✏️ Edit time / timer / note'],['noteFor','💡 Save an idea for this'],['removeTask','🗑 Remove from this day']);
   sheet('<h3>'+t.emoji+' '+esc(t.name)+'</h3><div class="mut">'+(t.status==='done'?'Done '+hm(t.actualStart)+'–'+hm(t.actualEnd):'Planned '+hm(t.start)+'–'+hm(t.start+t.dur))+'</div>'+(t.note?'<div class="tnote">📝 '+esc(t.note)+'</div>':'')+'<div class="menu">'+o.map(x=>'<button data-act="'+x[0]+'" data-id="'+id+'">'+x[1]+'</button>').join('')+'</div>')},
  moveNow:id=>{closeSheet();const f=findTask(id);if(!f)return;const t=f.t,n=nowMin(),os=t.start;const R=findRunning();const ns=R?Math.max(n,R.t.start+R.t.dur):n;t.start=ns;replan(f.d,t,os,os+t.dur,ns,ns+t.dur);save();render();toast('Moved to '+hm(ns))},
  skip:id=>{closeSheet();const f=findTask(id);if(!f)return;f.t.status='skipped';save();render();toast('Skipped. Tomorrow: never miss twice 💪')},
@@ -742,11 +754,11 @@ const ACT={
   sheet('<h3>💡 Idea for '+(f?f.t.emoji+' '+esc(f.t.name):'')+'</h3><textarea id="qn" rows="4" placeholder="Write it before it disappears…"></textarea><button class="btn pri wide" data-act="saveQuickNote" data-id="'+area+'">Save idea</button>');setTimeout(()=>{const q=$('#qn');q&&q.focus()},250)},
  saveQuickNote:area=>{const v=$('#qn').value.trim();if(!v)return closeSheet();S.notes.push({id:uid(),area:area,text:v,ts:Date.now(),pinned:false,done:false});save();closeSheet();toast('💡 Saved to Notes')},
  replanNow:()=>{const n=replanFromNow(day(todayKey()));save();render();toast(n?'↻ Re-planned '+n+' task'+(n>1?'s':'')+' from now':'All good — nothing to move')},
- addToday:()=>addPicker(todayKey()),
+ addToday:()=>addPicker(VIEWKEY||todayKey()),
  addPlan:()=>addPicker(planKey()),
  addCustom:k=>{closeSheet();const isT=k===todayKey();editModal({_new:true,emoji:'⭐',name:'',color:pick(COLORS),start:isT?Math.ceil(nowMin()/5)*5:12*60,dur:30,timer:0,fixed:false,note:''},'day',k)},
  addFromTpl:v=>{const [k,tid]=v.split('|');const tp=S.template.find(x=>x.id===tid);if(!tp)return;const d=day(k);
-  const base=k===todayKey()?Math.ceil(nowMin()/5)*5:toMin(tp.start);const st=nextFree(d,base,+tp.dur||10);
+  const base=k===todayKey()?Math.ceil(nowMin()/5)*5:inMin(tp.start);const st=nextFree(d,base,+tp.dur||10);
   d.tasks.push(taskFromTpl(tp,st));d.tasks.sort((a,b)=>a.start-b.start);save();closeSheet();render();toast(tp.emoji+' Added at '+hm(st))},
  swapPick:id=>{closeSheet();const f=findTask(id);if(!f)return;sheet('<h3>🔁 Replace '+f.t.emoji+' '+esc(f.t.name)+' with…</h3><div class="mut">Keeps the same start time ('+hm(f.t.start)+')</div>'+pickerHtml('swapTo',id))},
  swapTo:v=>{const [id,tid]=v.split('|');const f=findTask(id);const tp=S.template.find(x=>x.id===tid);if(!f||!tp)return;const t=f.t;const old=t.name;
@@ -766,7 +778,7 @@ const ACT={
  saveEdit:()=>{const c=CTX,t=c.t;const name=$('#eName').value.trim();if(!name){toast('Give it a name');return}
   const v={emoji:$('#eEmoji').value.trim()||'⭐',name:name,color:c.color,dur:Math.max(1,parseInt($('#eDur').value,10)||10),timer:Math.max(0,parseInt($('#eTimer').value,10)||0),fixed:$('#eFixed').checked};
   if(c.mode==='tpl'){if(!c.days.length){toast('Pick at least one day');return}Object.assign(t,v,{start:$('#eStart').value||'12:00',days:[...c.days]});if(t._new){delete t._new;S.template.push(t)}refreshPlanDay();save();closeSheet();render();toast('Saved · applies from the next day')}
-  else{const st=toMin($('#eStart').value||'12:00');const note=$('#eNote').value.trim();const d=day(c.dayKey);
+  else{const st=inMin($('#eStart').value||'12:00');const note=$('#eNote').value.trim();const d=day(c.dayKey);
    let ref=t;
    if(t._new){ref=Object.assign({id:uid(),tpl:null,start:st,planStart:st,status:'todo',note:note},v);d.tasks.push(ref)}
    else{Object.assign(t,v,{note:note});if(t.status==='todo'||t.status==='skipped'){t.start=st;t.planStart=st}}
@@ -797,6 +809,7 @@ const BIND={
  nq:v=>{NF.q=v;$('#nlist').innerHTML=notesList()},
  rgFrom:v=>{RG.from=v},
  rgTo:v=>{RG.to=v},
+ set_dayend:v=>{S.settings.dayEnd=+v;save();render();toast('Day now ends at '+hm(+v))},
  set_bs:v=>{S.settings.bs=Math.max(0,parseInt(v,10)||0);save()},
  set_bl:v=>{S.settings.bl=Math.max(0,parseInt(v,10)||0);save()},
  set_insight:(v,el)=>{S.settings.insight=el.checked;save()},
