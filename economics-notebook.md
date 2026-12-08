@@ -319,3 +319,35 @@
 ★ **One big bet can fail completely. Many small bets in many hands rarely all fail at once.**
 
 ★ **Poverty has several causes at once, so the strongest fixes combine capital, skills and time.**
+
+## Session 16 — 08 Dec 2026: China's Economy (+ Temu and dependence)
+
+- **In one line:** China grew rich by saving, building and exporting. Now its families are afraid to spend, so its factories sell the extra to the world at falling prices.
+- **How it works:** Families save ~1/3 of income → banks lend it cheaply → factories, roads, flats → more goods than Chinese people buy → exported to the world.
+- **Why they save:** Fear. Weak pensions, health care and job support, plus the one-child policy.
+- **The chain:** Flat prices fall → families' main savings shrink → they feel poorer and spend less → firms sell less → prices and wages fall.
+- **Deflation:** Falling prices make people wait, make debts heavier and cut jobs. Japan's "lost decades" started the same way.
+- **History:** 1978 reforms → ~10% growth for 30 years. 2001 joined the WTO. 2008 giant building stimulus. 2021 Evergrande (owed $300B+) failed. 2024 court ordered it wound up.
+- **Today:** Oct 2026: factories +4.8%, shop sales +0.4%. Growth ~4.5–5%, carried by exports. Trade surplus passed $1 trillion.
+- **Best fix:** Stop the property slide, then build pensions, health care and city residency for migrants, paid by cutting factory subsidies.
+- **Likely reality:** Small steps: more building, small rate cuts, keep backing tech and exports.
+- **Dependence:** Real for rare earths, batteries and solar (China has used it as a weapon). Weak for everyday goods: thousands of Chinese sellers compete ("nèijuǎn," 内卷), so prices keep falling.
+- **For me:** Eager suppliers = bargaining power, but check battery quality. Temu can't fly an e-bike or fix its brakes in Baku: my edge is trust, warranty and spare parts.
+
+★ **A country whose people save too much must sell its goods to someone else.**
+
+★ **When a family's savings are its house, falling house prices make the whole country spend less.**
+
+★ **Deflation looks like cheap prices, but it makes people wait, debts heavier and jobs scarcer.**
+
+★ **People spend when they feel safe. A safety net is also a growth policy.**
+
+★ **Cash given to frightened people gets saved. Remove the fear first, and the spending follows.**
+
+★ **Temu is China's overproduction arriving at your door: what its people don't buy, the world gets cheaply.**
+
+★ **Governments rarely change a model that still half-works. Big reforms usually come only when the old way clearly fails.**
+
+★ **Dependence is dangerous where suppliers are few. Where suppliers are many, cheap imports are just cheap.**
+
+★ **The best defense against Temu is selling what a plane can't carry and a stranger can't guarantee.**
