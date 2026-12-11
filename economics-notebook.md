@@ -351,3 +351,32 @@
 ★ **Dependence is dangerous where suppliers are few. Where suppliers are many, cheap imports are just cheap.**
 
 ★ **The best defense against Temu is selling what a plane can't carry and a stranger can't guarantee.**
+
+## Session 17 — 11 Dec 2026: Central Bank Independence (+ who decides rates)
+
+- **In one line:** Countries let unelected experts set interest rates because politicians, facing elections, are tempted to keep money cheap now and leave the inflation for later.
+- **The chain:** Election coming → cut rates → jobs and spending up fast → win the vote → a year later prices rise → painful hikes and recession to fix it.
+- **Why trust matters:** If people believe inflation will stay near 2%, they don't rush to raise prices and wages, so inflation stays low with less pain.
+- **Lenders watch too:** If markets think politics controls rates, they sell long-term bonds → long rates and mortgages go up.
+- **The other side:** Rates decide jobs and homes for millions, so critics say that power should answer to voters.
+- **History:** Nixon pressed Fed chair Burns before the 1972 election → 1970s inflation. Volcker held firm in 1979–82. Turkey 2021: forced rate cuts → lira collapse, ~85% inflation.
+- **Today:** 9 Dec 2026: the Fed raised rates 12–0 to 4.00–4.25%, its second hike of 2026, despite the President wanting cuts.
+- **Who decides:** Fed: 12 votes (7 governors on 14-year staggered terms + 5 regional presidents), chair has 1 vote. UK: government sets the 2% goal, a 9-person committee picks the rate. China and Iran: the government decides. Azerbaijan: a board, but the peg comes first.
+- **Manat vs dollar:** Azerbaijan 6.5% vs US 4.25%. The gap pays for local inflation (~5.5%) plus fear of devaluation. As the Fed hikes, the gap shrinks.
+- **For me:** US hike → stronger dollar → stronger manat vs yuan → my China goods a bit cheaper. But loans here stay expensive.
+
+★ **Cheap money pays off before an election, and the inflation bill arrives after it.**
+
+★ **A central bank people trust can fight inflation with words before it needs pain.**
+
+★ **Pressure to cut short-term rates can push long-term rates up, when lenders lose trust.**
+
+★ **Voters choose the goal. Independent experts choose how to reach it.**
+
+★ **Independence doesn't mean no control. Voters set the goal and choose the people; the experts choose the tools.**
+
+★ **One vote among twelve, long staggered terms, public dissents: independence is built from many small walls, not one big one.**
+
+★ **There's no perfect central bank design, only the best fit for a country's currency and institutions.**
+
+★ **A pegged currency must pay more than the dollar: enough to beat local inflation, plus extra for the fear of devaluation.**
