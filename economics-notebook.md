@@ -380,3 +380,32 @@
 ★ **There's no perfect central bank design, only the best fit for a country's currency and institutions.**
 
 ★ **A pegged currency must pay more than the dollar: enough to beat local inflation, plus extra for the fear of devaluation.**
+
+## Session 18 — 12 Dec 2026: Why Some Countries Are Rich (+ how GDP is measured)
+
+- **In one line:** A country is rich when each worker produces a lot, and that depends most of all on rules: can people keep what they build, trust contracts, and start something new?
+- **The chain:** Fair, safe rules → people save, invest and learn → better tools, skills, ideas → each worker produces more → higher wages.
+- **Institutions:** Property rights, fair courts, contracts, low corruption, easy business. If what I build can be taken or blocked, I won't invest.
+- **Inclusive vs extractive:** Fair chances for most people grow the cake. Rules that let a few capture the gains keep it small (2024 Nobel: Acemoglu, Johnson, Robinson).
+- **Resource curse:** Economic (oil makes imports cheap, local production weak) and political (rulers living on oil need less tax, so less accountability).
+- **History:** North vs South Korea: same people, different rules. Nogales split by the US–Mexico border. Botswana managed diamonds well. Georgia 2004 replaced its whole traffic police.
+- **Today:** IMF 2025 per person: Kazakhstan ~$14,770, Georgia ~$9,570, Armenia ~$8,860, Azerbaijan ~$7,600. Azerbaijan's is up ~24x since 1995.
+- **How GDP works:** Count only value added (I buy a bike at 1,300 and sell at 2,250 → 950 counts), divide by population, convert to dollars. Azerbaijan 2025: ~129 billion manat ÷ ~10.2 million ≈ 12,600 manat ≈ $7,400.
+- **The lens:** 1,000 manat = $1,282 in 2014 but $588 in 2016. Same work, half the dollars. PPP (local buying power) puts Azerbaijan near $22,000.
+- **For me:** Fair rules decide how much I dare to invest. Ways forward without oil: a level playing field, skills and services, tourism, agriculture, the Middle Corridor.
+
+★ **A country is as rich as what each of its workers can produce.**
+
+★ **People build only when they believe they'll keep what they build.**
+
+★ **Same people, same land, different rules: Korea shows institutions can matter more than culture or resources.**
+
+★ **Natural resources are a gift only where the rules around them are good.**
+
+★ **GDP counts only the value added at each step, so the same product is never counted twice.**
+
+★ **GDP per person is an average, measured in dollars: exchange rates can shrink or grow it without anything real changing.**
+
+★ **Per-person GDP divides by population. A bigger country can have a bigger economy and still produce less per person.**
+
+★ **A currency's value is the lens a country's economy is measured through. Change the lens, and the economy looks bigger or smaller.**
