@@ -409,3 +409,27 @@
 ★ **Per-person GDP divides by population. A bigger country can have a bigger economy and still produce less per person.**
 
 ★ **A currency's value is the lens a country's economy is measured through. Change the lens, and the economy looks bigger or smaller.**
+
+## Session 19 — 13 Dec 2026: Gold (+ sunk costs and timing)
+
+- **In one line:** Gold pays no interest, so it rises with fear and low rates, and falls when calm returns and safe bonds pay well.
+- **How it works:** Fear up or rates down → holding gold costs less and feels safer → more buyers → price up. Calm and higher rates → the same chain runs backwards.
+- **Opportunity cost:** Every year in gold, I give up the interest I could earn. What matters is the real rate: interest minus inflation.
+- **The dollar:** Gold is priced in dollars. A strong dollar makes it dearer for the world, so demand falls. A Fed hike hits gold twice: higher rates and a stronger dollar.
+- **Central banks:** After Russia's reserves were frozen in 2022, they buy gold because it can't be frozen at home. China has bought 25 months in a row.
+- **History:** 1980 peak $850 → 27 years to get back (40+ years after inflation). 2011 ~$1,900 → down ~45% by 2015, back only in 2020. 2025: +44%, best year since 1979.
+- **Today:** ~$3,730 in Dec 2026, about 1/3 below the 2026 peak of ~$5,518 and ~12% lower than a year ago. Fed hikes, a strong dollar and fading fear.
+- **Sunk cost:** "We paid $5,500" doesn't matter. The only question is where the money is best from today.
+- **For me:** Gold is insurance, not a money machine. Spread savings: each asset covers a different danger (manat devaluation, low dollar rates, hard-to-sell property).
+
+★ **Gold pays nothing, so its real price is the interest you give up to hold it.**
+
+★ **Gold rises on fear and low rates, and falls on calm and high rates.**
+
+★ **A safe haven protects you from disasters, not from losses.**
+
+★ **Buying anything at the top of a fear-driven rally can take a generation to recover.**
+
+★ **The price you paid is history. The only question is: from today, is this the best place for my money?**
+
+★ **By the time the news reaches you, the market has usually moved. Spread your savings instead of trying to time them.**
