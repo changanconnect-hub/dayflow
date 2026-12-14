@@ -433,3 +433,34 @@
 ★ **The price you paid is history. The only question is: from today, is this the best place for my money?**
 
 ★ **By the time the news reaches you, the market has usually moved. Spread your savings instead of trying to time them.**
+
+## Session 20 — 14 Dec 2026: The Petrodollar and Its Challengers (+ why China buys gold)
+
+- **In one line:** Oil sold in dollars gives America the power to cut countries off from the world's money pipes, and that power is exactly why China is building its own.
+- **The chain:** Oil sold in dollars → every buyer needs dollars → exporters earn piles of dollars → they park them in US bonds and banks → America borrows cheaply and controls the money pipes.
+- **Why dollars:** 1971 the dollar left gold → 1974 US–Saudi deal: oil priced in dollars, profits put in US bonds, America gives security.
+- **The real weapon:** Every dollar payment passes through US banks → US law reaches it → sanctions = banks everywhere refuse you. Example: BNP Paribas paid about $9bn in 2014.
+- **The "punishment" story:** Iraq (euro oil 2000), Libya (gold dinar), Iran, Venezuela are often named. But each had big other causes, Iran and Venezuela left the dollar after sanctions, and Russia, India, Saudi and UAE trade outside the dollar without attack.
+- **Fair conclusion:** Little proof of wars for the petrodollar. Strong proof of sanctions as a financial weapon.
+- **History:** 1974 petrodollar → 2012 Iran cut from SWIFT → 2015 China launches CIPS → 2022 Russia's ~$300bn reserves frozen.
+- **China's plan:** Reduce what can be frozen → sell US bonds (2013 peak ~$1.3tn → ~$564bn Sep 2026) → buy gold (25 months in a row) → build CIPS (own payment pipes, not via New York) → pay for Russian and Iranian oil in yuan.
+- **Why the dollar stays on top:** Network effect (like English) + rule of law + free money movement + deep bond market (~$30tn) + independent central bank.
+- **What China lacks:** Capital controls, courts under the Party, no easy exit in a crisis (2015 selling bans). Yuan ≈ 2% of world reserves.
+- **Trust vs demand:** Demand is the result of trust, not the cause. Test: "If my money were trapped there in a crisis, would I be okay?"
+- **What America can do:** Use sanctions rarely and predictably, control its debt, protect Fed independence, keep markets open, keep Gulf allies close, spread dollar stablecoins.
+- **Twist:** China's EVs may cut its oil demand → smaller base for the petroyuan. The next currency fight may be about batteries, solar and minerals.
+- **Watch today:** CIPS record day 1.22tn yuan (Apr 2026), Iran war pushed oil-in-yuan. Still ~80% of oil paid in dollars. Hong Kong yuan payments falling since mid-2024.
+- **For me:** I pay China in yuan, so I'm already inside this story. Sanctions travel through payments, so if anyone in my chain is sanctioned, a dollar payment can freeze. Azerbaijan sits in between: oil earns dollars, trade with China grows.
+- **Likely future:** A split world: dollar for most, a slowly growing yuan zone around China and its partners.
+
+★ **The petrodollar's real power is not war. It is the ability to cut anyone off from the world's money pipes.**
+
+★ **Countries rarely leave the dollar and then get punished. Usually they get punished, then leave the dollar.**
+
+★ **China is not trying to beat the dollar tomorrow. It is making sure it can never be frozen out.**
+
+★ **The world happily trades in yuan, but few want to save in it. Trust is the wall China still cannot climb.**
+
+★ **Demand is the result of trust, not its cause.**
+
+★ **The dollar's biggest risk is not China's strength. It is America overusing its own weapon and its debt.**
