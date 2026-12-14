@@ -293,7 +293,7 @@ const daysLabel=d=>{const s=[...d].sort().join();if(s==='0,1,2,3,4,5,6')return '
 function fresh(){return {v:1,template:JSON.parse(JSON.stringify(DEFAULT_TEMPLATE)),days:{},notes:[],settings:{sound:true,vibrate:true,awake:true,bs:15,bl:30},quick:null}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.template)){s.days=s.days||{};s.notes=s.notes||[];s.settings=Object.assign({sound:true,vibrate:true,awake:true,bs:15,bl:30},s.settings||{});return s}}catch(e){}return fresh()}
 let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ Could not save')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ Could not save')}if(typeof ghSchedule==='function')ghSchedule()}
 let VIEWKEY=null,TAB='today',CTX=null,NF={area:'all',q:''};
 
 function buildDay(k){const dow=dowOf(k);return {tasks:S.template.filter(t=>t.days.includes(dow)).map(t=>({id:uid(),tpl:t.id,emoji:t.emoji,name:t.name,color:t.color,start:inMin(t.start),planStart:inMin(t.start),dur:+t.dur||10,timer:+t.timer||0,fixed:!!t.fixed,status:'todo',note:''})).sort((a,b)=>a.start-b.start),focus:'',review:'',mood:'',locked:false}}
@@ -453,6 +453,86 @@ function insightCard(){if(S.settings.insight===false)return '';const ins=todayIn
 /* ---------- backup ---------- */
 function doBackup(){try{S.lastBackup=Date.now();save();const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dayflow-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);return true}catch(e){return false}}
 function backupAgeDays(){return S.lastBackup?Math.floor((Date.now()-S.lastBackup)/86400000):null}
+/* ---------- cloud save to a PRIVATE GitHub repo ---------- */
+/* The access key lives only in this phone's storage (key dayflow_gh), never in S, exports or the repo. */
+const GHKEY='dayflow_gh',GH_PATH='dayflow-data.json';
+function ghLoad(){try{return JSON.parse(localStorage.getItem(GHKEY))||{}}catch(e){return {}}}
+let GH=ghLoad();
+function ghSave(){try{localStorage.setItem(GHKEY,JSON.stringify(GH))}catch(e){}}
+function ghOn(){return !!(GH.repo&&GH.token&&GH.ok)}
+function ghHeaders(raw){return {'Authorization':'Bearer '+GH.token,'Accept':raw?'application/vnd.github.raw+json':'application/vnd.github+json','Content-Type':'application/json'}}
+function ghUrl(){return 'https://api.github.com/repos/'+GH.repo+'/contents/'+GH_PATH}
+function b64utf8(str){const b=new TextEncoder().encode(str);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)}
+function ghPayload(){const o=Object.assign({},S);delete o.econRemote;return JSON.stringify(o,null,1)}
+function strHash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+function dayUsed(d){return !!(d&&(((d.tasks||[]).some(t=>t.status&&t.status!=='todo'))||d.review||d.focus||d.mood||d.locked))}
+function usedDays(s){return Object.values((s&&s.days)||{}).filter(dayUsed).length}
+/* merge another copy into S: adds missing days/notes; on the same date keeps this phone's day unless it is empty */
+function mergeIn(s){S.template=s.template||S.template;const od=s.days||{};Object.keys(od).forEach(k=>{if(!S.days[k]||(!dayUsed(S.days[k])&&dayUsed(od[k])))S.days[k]=od[k]});const ids=new Set(S.notes.map(n=>n.id));(s.notes||[]).forEach(n=>{if(!ids.has(n.id))S.notes.push(n)});S.settings=Object.assign({},S.settings,s.settings||{});if(s.econMd&&!S.econMd)S.econMd=s.econMd;if(s.lastBackup&&!S.lastBackup)S.lastBackup=s.lastBackup}
+let ghTimer=null,ghBusy=false,ghAgain=false;
+function ghSchedule(ms){if(!ghOn())return;clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghSync(false),ms==null?8000:ms)}
+async function ghGetSha(){const r=await fetch(ghUrl()+'?t='+Date.now(),{headers:ghHeaders(),cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw new Error('read '+r.status);return (await r.json()).sha}
+async function ghFetchRemote(){const r=await fetch(ghUrl()+'?t='+Date.now(),{headers:ghHeaders(true),cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw new Error(String(r.status));return JSON.parse(await r.text())}
+async function ghSync(force){
+ if(!ghOn())return false;
+ if(ghBusy){ghAgain=true;return false}
+ clearTimeout(ghTimer);
+ const body=ghPayload(),h=strHash(body),n=usedDays(S);
+ if(!force&&h===GH.lastHash&&!GH.err)return true;
+ if(!force&&(GH.lastDays||0)>=5&&n<GH.lastDays/2){GH.paused=true;GH.err='Paused: this phone has much less history ('+n+' days) than your last cloud save ('+GH.lastDays+'). Tap “Restore from GitHub”, or “Save now” if that is really right.';ghSave();ghUi();return false}
+ ghBusy=true;let ok=false,fatal=false;
+ try{
+  for(let attempt=0;attempt<2&&!ok&&!fatal;attempt++){
+   if(GH.sha===undefined||attempt>0)GH.sha=await ghGetSha();
+   const req={message:'DayFlow save '+new Date().toISOString().slice(0,16).replace('T',' '),content:b64utf8(body)};if(GH.sha)req.sha=GH.sha;
+   const r=await fetch(ghUrl(),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(req)});
+   if(r.ok){const j=await r.json();GH.sha=j.content&&j.content.sha;GH.lastHash=h;GH.lastDays=n;GH.lastSync=Date.now();GH.err='';GH.paused=false;ok=true}
+   else if(r.status===409||r.status===422){GH.err='Save clashed with another copy ('+r.status+').'}
+   else if(r.status===401||r.status===403||r.status===404){GH.err='GitHub refused the access key ('+r.status+'). It may have expired, or lost access to '+GH.repo+'. Paste a new key in Plan → Cloud save.';fatal=true}
+   else{GH.err='Save failed ('+r.status+'), will retry.';break}
+  }
+ }catch(e){GH.err='No connection, will retry.'}
+ ghBusy=false;ghSave();ghUi();
+ if(ghAgain){ghAgain=false;ghSchedule(3000)}else if(!ok&&!fatal)ghSchedule(60000);
+ return ok
+}
+async function ghConnect(repo,token){
+ repo=String(repo||'').trim().replace(/^https?:\/\/(www\.)?github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,'');
+ token=String(token||'').trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return 'Write the repo as owner/name, for example myname/dayflow-data';
+ if(!token)return 'Paste your access key first';
+ const prev=GH;GH={repo:repo,token:token,ok:false};
+ const fail=m=>{GH=prev;return m};
+ let r;try{r=await fetch('https://api.github.com/repos/'+repo,{headers:ghHeaders(),cache:'no-store'})}catch(e){return fail('No connection to GitHub')}
+ if(r.status===401)return fail('GitHub did not accept this key. Copy it again.');
+ if(r.status===404||r.status===403)return fail('This key cannot see '+repo+'. Check the name, and that the key has access to this repo.');
+ if(!r.ok)return fail('GitHub error '+r.status);
+ const j=await r.json();
+ if(!j.private)return fail(repo+' is PUBLIC. Your log can only be saved to a private repo.');
+ GH.ok=true;
+ let remote=null;try{remote=await ghFetchRemote()}catch(e){return fail('This key cannot read files in '+repo+'. Give it Contents: Read and write.')}
+ if(remote&&remote.template&&usedDays(remote)>usedDays(S)){if(confirm('Your GitHub copy has more history ('+usedDays(remote)+' days) than this phone ('+usedDays(S)+').\n\nOK = bring that history into this phone first (recommended)')){mergeIn(remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+ ghSave();
+ const ok=await ghSync(true);
+ if(!ok){const m=GH.err||'Could not save';GH=prev;ghSave();return 'Connected, but saving failed: '+m}
+ return ''
+}
+function ghStatusText(){
+ if(!ghOn())return 'Off. Your log is only on this phone.';
+ const when=GH.lastSync?new Date(GH.lastSync).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'never';
+ return (GH.err?'⚠️ '+GH.err+'<br>':'✅ On. ')+'Saving to <b>'+esc(GH.repo)+'</b>. Last saved: <b>'+when+'</b>'
+}
+function ghUi(){const el=document.getElementById('ghStat');if(el)el.innerHTML=ghStatusText()}
+function ghCard(){
+ return '<h2 class="ttl">☁️ Cloud save (private GitHub repo)</h2><div class="card"><div class="mut" id="ghStat">'+ghStatusText()+'</div>'+
+ (ghOn()?'<div class="row"><button class="btn" data-act="ghNow">☁️ Save now</button><button class="btn" data-act="ghRestore">⬇️ Restore from GitHub</button><button class="btn danger" data-act="ghOff">Turn off</button></div>':
+ '<label>Private repo (owner/name)<input id="ghRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="changanconnect-hub/dayflowdata" value="'+esc(GH.repo||'changanconnect-hub/dayflowdata')+'"></label>'+
+ '<label>Access key (fine-grained token)<input id="ghTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>'+
+ '<div class="hint">The key stays on this phone only. It is never put in backups or in any repo.</div>'+
+ '<div class="row"><button class="btn" data-act="ghConnect">🔗 Connect & save</button></div>')+'</div>'
+}
+document.addEventListener('visibilitychange',()=>{if(!ghOn())return;if(document.visibilityState==='hidden')ghSync(false);else ghSchedule(2000)});
+window.addEventListener('online',()=>ghSchedule(1000));
 
 /* ---------- activity picker ---------- */
 function pickerHtml(act,id){return '<div class="menu">'+S.template.filter(t=>t.id!=='plan').map(t=>'<button data-act="'+act+'" data-id="'+id+'|'+t.id+'" style="border-left:4px solid '+t.color+'">'+t.emoji+' '+esc(t.name)+' <span class="mut">· '+fmtDur(+t.dur)+'</span></button>').join('')+'</div>'}
@@ -639,7 +719,7 @@ function vPlan(){
  '<div class="row"><button class="btn" data-act="testSound">🔊 Test sound</button>'+(np==='granted'?'<span class="mut">🔔 Notifications on</span>':np==='unsupported'?'':'<button class="btn" data-act="notifPerm">🔔 Allow notifications</button>')+'</div>'+
  '<div class="hint">Tip: the alarm is loudest with the app open. Keep-screen-on makes that easy. If you leave the app, the time is still counted correctly.</div></div>'+
  '<h2 class="ttl">📚 Economics notebook</h2><div class="card"><div class="mut">'+parseNotebook(econMd()).length+' sessions · '+insights().length+' insights. One shows on Today each day.</div><label class="tog"><input type="checkbox" data-bind="set_insight"'+(st.insight===false?'':' checked')+'> Show daily insight on Today</label><div class="row"><button class="btn" data-act="nbOpen">📖 Read</button><button class="btn" data-act="nbEdit">✏️ Paste updated notebook</button></div></div>'+
- '<h2 class="ttl">💾 Backup</h2><div class="card"><div class="mut">Your data lives only on this phone. A backup is saved to <b>Downloads</b> automatically every night when you tap “Lock in my plan”.<br>Last backup: <b>'+(S.lastBackup?new Date(S.lastBackup).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'never')+'</b><br>⚠️ Never clear Chrome data for github.io — it deletes the app data.</div><div class="row"><button class="btn" data-act="exportData">⬇️ Export</button><button class="btn" data-act="importData">⬆️ Import</button><button class="btn danger" data-act="resetAll">Reset all</button></div></div>'+
+ ghCard()+'<h2 class="ttl">💾 Backup</h2><div class="card"><div class="mut">Your data lives on this phone'+(ghOn()?' and is saved to your private GitHub repo':'')+'. A backup is saved to <b>Downloads</b> automatically every night when you tap “Lock in my plan”.<br>Last backup: <b>'+(S.lastBackup?new Date(S.lastBackup).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'never')+'</b><br>⚠️ Never clear Chrome data for github.io — it deletes the app data.</div><div class="row"><button class="btn" data-act="exportData">⬇️ Export</button><button class="btn" data-act="importData">⬆️ Import</button><button class="btn danger" data-act="resetAll">Reset all</button></div></div>'+
  '<h2 class="ttl">📱 Home screen</h2><div class="card mut" style="line-height:1.5">In Chrome: tap ⋮ → <b>Add to Home screen</b> → <b>Install</b>. It then opens full-screen like a normal app, even offline.</div>';
 }
 
@@ -698,6 +778,10 @@ function complete(f,s,e){
 
 /* ---------- actions ---------- */
 const ACT={
+ ghConnect:async(id,b)=>{b.disabled=true;b.textContent='Connecting…';const m=await ghConnect($('#ghRepo').value,$('#ghTok').value);if(m){b.disabled=false;b.textContent='🔗 Connect & save';toast(m);const el=$('#ghStat');if(el)el.innerHTML='⚠️ '+esc(m)}else{render();toast('☁️ Connected. Your log is saved to GitHub ✅')}},
+ ghNow:async()=>{toast('Saving…');const ok=await ghSync(true);toast(ok?'☁️ Saved to GitHub ✅':'⚠️ '+(GH.err||'Save failed'))},
+ ghRestore:async()=>{let rm;try{rm=await ghFetchRemote()}catch(e){toast('⚠️ Could not read from GitHub');return}if(!rm||!rm.template){toast('Nothing saved on GitHub yet');return}if(!confirm('Bring the GitHub copy ('+usedDays(rm)+' days) into this phone?\n\nIt adds missing days and notes. Nothing on this phone is deleted.'))return;mergeIn(rm);GH.paused=false;GH.err='';ghSave();save();render();toast('History restored from GitHub ✅')},
+ ghOff:()=>{if(!confirm('Stop saving to GitHub and remove the access key from this phone?'))return;clearTimeout(ghTimer);GH={repo:GH.repo};ghSave();render();toast('Cloud save off')},
  resToday:id=>{const f=findOld(id);if(!f)return;const st=rescheduleTo(f.k,f.t,todayKey());save();render();toast('Added to today at '+hm(st))},
  resTom:id=>{const f=findOld(id);if(!f)return;const st=rescheduleTo(f.k,f.t,planKey());save();render();toast('Added to tomorrow at '+hm(st))},
  letgo:id=>{const f=findOld(id);if(!f)return;f.t.resolved='dropped';if(f.t.status==='running'){f.t.status='todo';delete f.t.runTs}save();render()},
@@ -822,7 +906,7 @@ function onBind(e){const k=e.target.dataset&&e.target.dataset.bind;if(k&&BIND[k]
 document.addEventListener('input',e=>{if(e.target.type!=='checkbox')onBind(e)});
 document.addEventListener('change',e=>{if(e.target.type==='checkbox')onBind(e)});
 $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!s.template)throw 0;const merge=confirm('MERGE into current data?\n\nOK = merge (adds the history, keeps what you did today)\nCancel = more options');
- if(merge){S.template=s.template;S.days=Object.assign({},s.days||{},S.days);const ids=new Set(S.notes.map(n=>n.id));(s.notes||[]).forEach(n=>{if(!ids.has(n.id))S.notes.push(n)});S.settings=Object.assign({},S.settings,s.settings||{});save();render();toast('History merged ✅')}
+ if(merge){const before=usedDays(S);mergeIn(s);save();render();toast('History merged ✅ '+usedDays(S)+' days (was '+before+')')}
  else{if(!confirm('REPLACE everything with this file? (current data will be lost)'))return;S=s;S.days=S.days||{};S.notes=S.notes||[];S.settings=Object.assign({sound:true,vibrate:true,awake:true,bs:15,bl:30},S.settings||{});save();render();toast('Backup restored ✅')}}catch(err){toast('That file is not a DayFlow backup')}};r.readAsText(f);e.target.value=''});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(needAwake())keepAwake(true);if(!sheetOpen())render()}});
 
@@ -848,6 +932,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(needAwake())keepAwake(true);
 render();
+ghSchedule(3000);
 fetchNotebook();
 </script>
 </body>
