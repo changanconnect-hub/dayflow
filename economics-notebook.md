@@ -465,7 +465,6 @@
 
 ★ **The dollar's biggest risk is not China's strength. It is America overusing its own weapon and its debt.**
 
-
 ## Session 21 — 15 Dec 2026: Shipping, Supply Chains and Choke Points (+ when to buy stock)
 
 - **In one line:** Most goods travel by sea through a few narrow passages. Close one, and ships go the long way, freight jumps, and shop prices rise months later.
