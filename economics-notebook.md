@@ -464,3 +464,34 @@
 ★ **Demand is the result of trust, not its cause.**
 
 ★ **The dollar's biggest risk is not China's strength. It is America overusing its own weapon and its debt.**
+
+
+## Session 21 — 15 Dec 2026: Shipping, Supply Chains and Choke Points (+ when to buy stock)
+
+- **In one line:** Most goods travel by sea through a few narrow passages. Close one, and ships go the long way, freight jumps, and shop prices rise months later.
+- **The chain:** Choke point closes → ships wait or detour → fewer trips per ship → fewer free ships → freight jumps → shop prices rise 3–12 months later.
+- **Choke points:** Hormuz = oil (~20% of world oil). Suez and Red Sea = trade (~12% of world trade). Malacca = Asia's trade.
+- **Capacity:** Ships × trips per year. Going around Africa adds 10–14 days, so the world loses shipping without losing a ship.
+- **Why prices jump:** Buyers can't wait, new ships take 2–3 years to build, so only the price can move. War-risk insurance makes it worse.
+- **Bullwhip effect:** Delays → everyone orders extra "just in case" → small problem becomes a huge wave → then a crash.
+- **The graph:** Price to send one 40-foot container box (about 12 m), not a whole ship. A ship carries 10,000–24,000 boxes.
+- **Boom → bust:** High freight → companies order new ships → they arrive as the crisis ends → too many ships → prices crash.
+- **History:** Suez closed 1967–75. 2021: COVID + Ever Given → ~$1,500 to ~$10,400 per box, then crash. 2024: Red Sea attacks → prices tripled. 2026: Iran war, Hormuz traffic down ~80%.
+- **Watch today:** ~$4,358 per box (10 Dec), 2.2x a year ago. Capacity +9.6% vs demand +2.3%, so a crash is building. Azerbaijan transit expected 16M+ tonnes, a five-year high.
+- **If routes reopen:** Oil falls in hours → ports may jam for weeks → freight crashes over months → shop prices fall slowly and partly.
+- **Winners and losers:** Winners: China, Europe, importers, consumers, blocked Gulf producers (volume beats price). Losers: Azerbaijan, Russia, shipping firms, land corridors.
+- **For me:** Heavy, cheap goods suffer most from freight (e-bike: ~$15 vs ~$90 per bike). Always count landed cost. Buy only what I need, split orders, order before Chinese New Year (6 Feb 2027).
+
+★ **Shipping capacity is ships × trips. Make every trip longer, and the world loses ships without sinking one.**
+
+★ **When nobody can wait and nobody can add supply, only the price can move.**
+
+★ **Panic ordering turns a small delay into a giant wave, then a crash.**
+
+★ **Freight booms build the ships that cause the next bust.**
+
+★ **For heavy, cheap goods, freight is not a detail. It can decide the profit.**
+
+★ **Markets with prices traded every second react in hours. Ships, ports and shop prices react in months.**
+
+★ **Stock bought at a high cost is a bet that costs stay high. When they fall, competitors get cheaper and my stock doesn't.**
