@@ -494,3 +494,34 @@
 ★ **Markets with prices traded every second react in hours. Ships, ports and shop prices react in months.**
 
 ★ **Stock bought at a high cost is a bet that costs stay high. When they fall, competitors get cheaper and my stock doesn't.**
+
+## Session 22 — 17 Dec 2026: AI, Productivity and Jobs (+ where to spend my time)
+
+- **In one line:** AI makes some work much cheaper. In the long run that makes countries richer, but owners and skilled users win first, and beginners pay first.
+- **The chain:** AI does a task cheaply → each worker produces more per hour → costs and prices fall → people spend the savings elsewhere → old tasks shrink, new jobs grow, but not for the same people.
+- **Why productivity matters:** Wages can only grow, over time, from what each hour produces.
+- **Tasks, not jobs:** A job is a bundle of tasks. AI takes the routine ones; the human part grows. ATMs: each branch got cheaper → banks opened more branches → US teller jobs rose for years.
+- **Lump of labour mistake:** Work is not a fixed amount. US farm workers fell from ~40% (1900) to under 2%, and new jobs appeared elsewhere.
+- **The pain is real:** New jobs go to different people. Britain ~1790–1840: output rose, wages stuck ("Engels' pause"). Ladder problem: AI does the simple tasks beginners learn on.
+- **J-curve:** Electricity and computers took years to lift productivity, because firms first had to reorganise work. Solow 1987: "computers everywhere but in the statistics."
+- **Helps or replaces?** The key test for any job: does AI make my hour more valuable, or does it do my work?
+- **Watch today:** AI cut US job growth ~16,000 a month, unemployment +0.1 point (Goldman). Recent graduates' unemployment 5.2%. Studies disagree on beginners. Productivity ~2.5% a year since 2023, but not all from AI. AI spending drives much US growth, so a cut-back could slow the economy.
+- **Crowded markets:** Cheap to make → many sellers → prices fall → winner takes most. The money goes to platforms, shovel sellers and people with audience and trust.
+- **For me:** AI is my helper in e-bikes and pilates (suppliers, landed cost, learning), and physical goods with trust can't be downloaded. AI videos get weaker as products but can work as distribution. ChanganApps is protected by its niche and its video. E-bike season: prepare Dec–Jan for spring sales.
+- **My time:** Reactive work (supplier replies) is limited by waiting, not hours. Spare hours go to growth work of my strongest project: test demand, check local prices, set up spare parts and a mechanic, prepare ads.
+
+★ **Wages can only grow, over the long run, as fast as what each hour of work produces.**
+
+★ **Technology replaces tasks, not whole jobs. The job changes shape around what is left for people.**
+
+★ **When something gets cheaper, the money is not lost. It is spent elsewhere and creates work there.**
+
+★ **The country wins in the long run; particular workers can lose for a generation.**
+
+★ **When anyone can make something cheaply, its price falls. Value moves to what is still scarce.**
+
+★ **When making things becomes cheap, money moves to whoever owns attention, trust or the tools.**
+
+★ **Spreading money reduces risk. Spreading time often just reduces results.**
+
+★ **When a process is waiting on someone else, more effort does not speed it up. Spend the waiting time where effort does pay.**
