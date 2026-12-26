@@ -525,3 +525,31 @@
 ★ **Spreading money reduces risk. Spreading time often just reduces results.**
 
 ★ **When a process is waiting on someone else, more effort does not speed it up. Spend the waiting time where effort does pay.**
+
+## Session 23 — 26 Dec 2026: The Year 2026 in One Chain (+ how to make predictions)
+
+- **In one line:** A war in the Gulf pushed oil up, oil pushed prices up, and central banks raised rates instead of cutting. The world slowed but did not fall into recession.
+- **The chain:** War with Iran (28 Feb) → Hormuz nearly closed → oil jumps → prices rise everywhere → Fed hikes instead of cutting → stronger dollar, higher bond yields, gold falls → slower growth, no recession.
+- **Why oil became inflation:** Oil is inside almost every price: fuel, plastic, fertiliser, electricity, shipping.
+- **The Fed:** Markets expected 2 cuts in January. Instead the Fed hiked twice (last on 9 Dec, to 4.00–4.25%) to stop people expecting more inflation.
+- **Gold:** Rose on fear to ~$5,500, then fell to ~$3,700 when rates rose and the dollar got stronger.
+- **Bonds:** US 30-year yield above 5.3% in August, highest since 2007. Lenders "voted" against inflation and big debts.
+- **No recession because:** Businesses found new routes, the AI building boom kept spending high, and a ceasefire calmed fears. World growth ~3.1% (IMF).
+- **Oil at year end:** Brent from ~$118 (30 Oct) to ~$83 (mid-Dec). The war risk premium came out fast. Now the fear is a 2027 surplus.
+- **Azeri Light:** Azerbaijan sells Azeri Light, not Brent. It is light and sweet, so it usually costs a few dollars more. FOB Ceyhan is closer to what Azerbaijan earns. Brent futures (later delivery) can differ from Dated Brent (now).
+- **Budget line:** Azerbaijan's 2026 and 2027 budgets assume $65 Azeri Light. Late Dec it was ~$99, so a big cushion. Money above $65 goes to SOFAZ, not straight to people.
+- **2027 forecasts:** IMF world growth ~3.4%, inflation ~3.9%, US ~2.3%, China ~4%.
+- **Watch in 2027:** Azeri Light vs $65, Hormuz and Red Sea news, US inflation, Fed meetings, freight index, AI spending, SOFAZ and reserves, and my own numbers (tap.az views, ad cost per message, how fast stock sells).
+- **For me:** 2027 may bring lower oil → careful customers, but cheaper freight. Plans should survive several futures: low fixed costs, a cash buffer, small bets.
+
+★ **The year's biggest events were the ones no forecast included. Plan to survive surprises, not to bet on one prediction.**
+
+★ **One shock travels through many links: oil → inflation → rates → dollar → gold. Follow the chain and the news makes sense.**
+
+★ **Economies bend more than they break: when one road closes, business finds another, at a higher cost.**
+
+★ **Fear goes into prices fast and comes out fast.**
+
+★ **A good prediction says what you expect and what would prove you wrong, so you know what to watch.**
+
+★ **Watch the oil your country actually sells, against the price its budget assumes.**
