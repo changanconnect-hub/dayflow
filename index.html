@@ -287,7 +287,7 @@ const mmss=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.flo
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const planKey=()=>keyAdd(todayKey(),1);
 const reviewKey=()=>todayKey();
-const daysLabel=d=>{const s=[...d].sort().join();if(s==='0,1,2,3,4,5,6')return 'Every day';if(s==='1,2,3,4,5')return 'Mon–Fri';if(s==='0,6')return 'Weekends';return [1,2,3,4,5,6,0].filter(i=>d.includes(i)).map(i=>DOWS[i]).join(' ')};
+const daysLabel=d=>{if(!d.length)return '⏸ Paused';const s=[...d].sort().join();if(s==='0,1,2,3,4,5,6')return 'Every day';if(s==='1,2,3,4,5')return 'Mon–Fri';if(s==='0,6')return 'Weekends';return [1,2,3,4,5,6,0].filter(i=>d.includes(i)).map(i=>DOWS[i]).join(' ')};
 
 /* ---------- state ---------- */
 function fresh(){return {v:1,template:JSON.parse(JSON.stringify(DEFAULT_TEMPLATE)),days:{},notes:[],settings:{sound:true,vibrate:true,awake:true,bs:15,bl:30},quick:null}}
@@ -557,7 +557,7 @@ function buildReport(){
  let days=0;
  for(let k=from;k<=to&&k<=tk;k=keyAdd(k,1)){days++;const d=S.days[k];
   if(d){d.tasks.forEach(t=>{if(t.tpl==='plan'&&t.status!=='done'&&k===tk)return;
-    const tpl=t.tpl&&S.template.find(x=>x.id===t.tpl);const a=get(t.tpl||'oneoff',tpl||{emoji:'⭐',name:'One-off tasks',color:'#a0a0ff'});
+    const tpl=t.tpl&&S.template.find(x=>x.id===t.tpl);const a=get(t.tpl||'oneoff',tpl||(t.tpl?t:{emoji:'⭐',name:'One-off tasks',color:'#a0a0ff'}));
     if(t.from&&t.status!=='done')return; // catch-up copies count only when done
     if(!t.from)a.planned++;
     if(t.status==='done'){a.done++;a.mins+=Math.max(0,t.actualEnd-t.actualStart);if(Math.abs(t.actualStart-(t.planStart!=null?t.planStart:t.start))<=15)a.ontime++;if(t.note)a.taskNotes.push(t.note);if(t.from)a.planned++}
@@ -930,6 +930,27 @@ setInterval(tick,1000);
 /* ---------- boot ---------- */
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* one-time routine update, Jan 2027: changes the default day only, never past days */
+function routine2027(){
+ if(S.routine==='2027-01')return;
+ const OFFWED=[0,1,2,4,5,6];
+ const set=(id,o)=>{let t=S.template.find(x=>x.id===id);if(!t){t={id:id,fixed:false};S.template.push(t)}Object.assign(t,o)};
+ S.template=S.template.filter(t=>t.id!=='pilates');
+ set('ohn2xiqn',{emoji:'🛵',name:'E-bike search (morning)',color:'#ffd166',start:'09:15',dur:10,timer:10,days:OFFWED.slice()});
+ set('chinese',{emoji:'🇨🇳',name:'Chinese',color:'#ff4d6d',start:'09:45',dur:35,timer:35,days:OFFWED.slice()});
+ set('cats',{emoji:'🐱',name:'Cats garden',color:'#2ec4b6',start:'11:00',dur:120,timer:0,days:ALL.slice(),fixed:true});
+ set('foxbear',{emoji:'🦊',name:'Ask the Fox: find a new style',color:'#ffb703',start:'15:30',dur:30,timer:30,days:OFFWED.slice()});
+ set('econ',{emoji:'📚',name:'Economics: learn & write',color:'#4cc9f0',start:'17:15',dur:40,timer:40,days:OFFWED.slice()});
+ set('9w1dlcd1',{emoji:'🛵',name:'E-bike search (evening)',color:'#ffd166',start:'22:45',dur:10,timer:10,days:OFFWED.slice()});
+ set('pushups',{emoji:'💪',name:'Push-ups',color:'#ff7a59',start:'10:20',dur:15,timer:15,days:[]});
+ set('3q50wtfb',{emoji:'🏥',name:'Hekim',color:'#4cc9f0',start:'12:10',dur:110,timer:0,days:[]});
+ const tk=todayKey();
+ Object.keys(S.days).forEach(k=>{if(k<tk||k<'2027-01-02')return;const d=S.days[k];if(!d.tasks.every(t=>t.status==='todo'))return;
+  const nd=buildDay(k);nd.tasks.forEach(t=>{const o=d.tasks.find(x=>x.tpl===t.tpl);if(o)t.note=o.note||''});
+  d.tasks=nd.tasks.concat(d.tasks.filter(t=>!t.tpl)).sort((a,b)=>a.start-b.start)});
+ S.routine='2027-01';save();toast('New 2027 routine is ready ✅');
+}
+routine2027();
 if(needAwake())keepAwake(true);
 render();
 ghSchedule(3000);
