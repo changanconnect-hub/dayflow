@@ -553,3 +553,39 @@
 ★ **A good prediction says what you expect and what would prove you wrong, so you know what to watch.**
 
 ★ **Watch the oil your country actually sells, against the price its budget assumes.**
+
+## Session 24 — 01 Jan 2027: Norway, Venezuela and Azerbaijan's Future (+ who gets our oil money)
+
+- **In one line:** Oil does not make a country rich or poor. What the country does with the money decides it.
+- **Norway's way:** Oil money → into a fund, not the budget → invested only abroad → state spends ~3% a year → the fund keeps growing after the oil ends.
+- **Why only abroad:** Too much oil money at home pushes up wages, prices and the currency, and kills other industries. This is called Dutch disease.
+- **Venezuela's fall:** Spent everything and borrowed in good years → fired ~18,000 oil workers, stopped repairs → oil crashed in 2014 → printed money → 65,000% inflation (2018) → nearly 8 million people left.
+- **Sanctions debate:** US oil sanctions (2019) made it worse, but the fall began earlier. Most economists blame policy first.
+- **History:** Norway found oil in 1969, when it already had honest courts and a free press. Azerbaijan signed the "Contract of the Century" in 1994 and created SOFAZ in 1999.
+- **Fund sizes:** Norway ~$2.3 trillion (~$400,000 per person). SOFAZ ~$74 billion (~$7,000 per person). Norway had more oil and gas, started earlier, and spent less of it.
+- **Why our oil fell:** One giant field (ACG) gives over half of it and is getting old. Output: ~51 million tonnes (2010) → ~27 million now. Gas only partly replaces it.
+- **SOFAZ 2025:** In: ~10.3 bn manat from oil and gas + 6.9 bn from investments. Out: 14.6 bn. Left: ~2.5 bn. So all the oil money is spent, plus part of the investment earnings.
+- **SOFAZ 2026 (9 months):** In: 7.3 bn from oil and gas sales + 1.4 bn from a one-time sale + 3.6 bn from investments. Out: 9.7 bn. Gold and currency changes took away 1.9 bn, so the fund grew only 0.6%.
+- **Who gets the oil money:** 2025 exports: 23.4 million tonnes for $12.1 bn (~$70 a barrel). My estimate for one ACG barrel: costs $15, SOFAZ $41, SOCAR $4.3, BP $4.2, others $5.2. The state takes 75% of the profit; BP gets ~7.6%.
+- **My advice to the government:** More company shares, but spread wide, not only tech. Take less from SOFAZ step by step (12% → 4–5% a year). Independent courts first, then open state contracts and fair competition.
+- **Three roads:** Good (other sectors replace oil), slow (stable, but incomes grow little), hard (cheap oil, high spending, the fund drains).
+- **Watch today:** How much SOFAZ sends to the budget, non-oil exports, oil output (26.6 million tonnes expected in 2027), Azeri Light vs $65.
+- **For me:** A lucky month is oil money, not salary, so save most of it. Use ChanganApps income to build the next source. Always leave money in the business for stock, parts and ads.
+
+★ **Oil money is not income. It is selling the house one room at a time.**
+
+★ **Norway spends the fruit and keeps the tree. Venezuela burned the tree for one warm winter.**
+
+★ **Good rules before big money make a country rich. Big money before good rules can ruin it.**
+
+★ **Every oil field gets old. The question is whether the country has built something else before it does.**
+
+★ **A fund grows from what you leave inside it, not from what you earn.**
+
+★ **You can only take big risks with money you don't need soon.**
+
+★ **Corruption's biggest cost is not the stolen money. It is the businesses that never start.**
+
+★ **What a country sells and what its government keeps are two very different numbers.**
+
+★ **In an oil contract, don't ask who runs the field. Ask who gets the profit after costs.**
