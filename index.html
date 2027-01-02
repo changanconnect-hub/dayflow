@@ -338,52 +338,40 @@ function findRunning(){const tk=todayKey();for(const k of [tk,keyAdd(tk,-1)]){co
 
 /* ---------- smart re-planning ---------- */
 function gap(t){const st=S.settings;return (t&&t.dur>=60)?(st.bl==null?30:+st.bl):(st.bs==null?15:+st.bs)}
-// ref task moved from [oldStart,oldEnd] to [newStart,newEnd]; shift what's after it, push anything overlapping.
-function replan(d,ref,oldStart,oldEnd,newStart,newEnd){
- const now=nowMin();
- const todo=d.tasks.filter(t=>t!==ref&&t.status==='todo').sort((a,b)=>a.start-b.start);
- const outOfOrder=todo.some(t=>!t.fixed&&t.start>=now&&t.start<oldStart);
- let shift=newEnd-oldEnd; if(shift<0&&outOfOrder)shift=0;
- const fixed=todo.filter(t=>t.fixed);
- let prev=now;
+/* Every task has a home: the time it was planned for. It stays there unless something really overlaps it.
+   An overlapped task moves just after, and comes back home when the way is free again.
+   If the evening gets full, breaks shrink first. Nothing is ever pushed past the end of the day. */
+function homeOf(t){return t.hold||t.planStart==null?t.start:t.planStart}
+function arrange(d,ref,rs,re,fromNow){
+ const isT=d===S.days[todayKey()],now=isT?nowMin():-1,cap=1440+dayEnd();
+ const todo=d.tasks.filter(t=>t!==ref&&t.status==='todo'),busy=[];
+ if(ref)busy.push([rs,re,gap(ref)]);
  const run=d.tasks.find(t=>t.status==='running'&&t!==ref);
- if(run)prev=Math.max(prev,run.start+run.dur+gap(run));
+ if(run)busy.push([run.start,Math.max(run.start+run.dur,now),gap(run)]);
+ const list=[];
+ todo.forEach(t=>{
+  if(t.fixed){busy.push([t.start,t.start+t.dur,gap(t)]);return}
+  let w=homeOf(t);
+  if(w<now){ // its time has passed: leave it marked late, unless it was moved ahead or we re-plan from now
+   if(t.start>=now)w=t.start;
+   else if(fromNow)w=now;
+   else{if(t.start+t.dur>now)busy.push([t.start,t.start+t.dur,gap(t)]);return}}
+  list.push({t,w,h:t.planStart==null?t.start:t.planStart})});
+ list.sort((x,y)=>x.w-y.w||x.h-y.h);
+ const late=Math.min(cap,Math.max(1380,...d.tasks.map(t=>homeOf(t)+t.dur)));
+ const lay=k=>{const occ=busy.slice(),out=[];let end=0;
+  list.forEach(({t,w})=>{let ns=w,again=true,n=0;
+   while(again&&n++<60){again=false;for(const o of occ)if(ns<o[1]&&ns+t.dur>o[0]){ns=o[1]+Math.round(o[2]*k);again=true}}
+   occ.push([ns,ns+t.dur,gap(t)]);out.push(ns);end=Math.max(end,ns+t.dur)});
+  return {out,end}};
+ let r;for(const k of [1,.34,0]){r=lay(k);if(r.end<=late)break}
  let moved=0;
- for(const t of todo){
-  if(t.fixed)continue;
-  if(t.start<now&&t.start<oldStart)continue; // earlier overdue tasks stay marked late
-  let ns=t.start>=oldStart?t.start+shift:t.start;
-  ns=Math.max(ns,prev);
-  const refEnd=newEnd+(ref?gap(ref):0);
-  if(ns<refEnd&&ns+t.dur>newStart)ns=refEnd;
-  for(const f of fixed){if(ns<f.start+f.dur+gap(f)&&ns+t.dur+gap(t)>f.start)ns=f.start+f.dur+gap(f)}
-  if(ns!==t.start){t.start=ns;moved++}
-  prev=ns+t.dur+gap(t);
- }
+ list.forEach(({t},i)=>{const ns=Math.max(Math.min(r.out[i],cap-t.dur),Math.min(r.out[i],Math.max(now,0)));if(ns!==t.start){t.start=ns;moved++}});
  return moved;
 }
-// after a manual edit: push anything overlapping 'ref' to after it, cascading only where needed
-function pushAfter(d,ref){
- const todo=d.tasks.filter(t=>t!==ref&&t.status==='todo'&&!t.fixed).sort((a,b)=>a.start-b.start);
- const fixed=d.tasks.filter(t=>t!==ref&&t.status==='todo'&&t.fixed);
- let prev=ref.start+ref.dur+gap(ref),moved=0;
- for(const t of todo){
-  if(t.start+t.dur<=ref.start)continue;
-  let ns=Math.max(t.start,prev);
-  for(const f of fixed){if(ns<f.start+f.dur+gap(f)&&ns+t.dur+gap(t)>f.start)ns=f.start+f.dur+gap(f)}
-  if(ns!==t.start){t.start=ns;moved++}
-  prev=Math.max(prev,ns+t.dur+gap(t));
- }
- return moved}
-function replanFromNow(d){
- const now=nowMin();const todo=d.tasks.filter(t=>t.status==='todo').sort((a,b)=>a.start-b.start);
- const fixed=todo.filter(t=>t.fixed);let prev=now;const run=d.tasks.find(t=>t.status==='running');
- if(run)prev=Math.max(prev,run.start+run.dur+gap(run));let moved=0;
- for(const t of todo){if(t.fixed)continue;let ns=Math.max(t.start,prev);
-  for(const f of fixed){if(ns<f.start+f.dur+gap(f)&&ns+t.dur+gap(t)>f.start)ns=f.start+f.dur+gap(f)}
-  if(ns!==t.start){t.start=ns;moved++}prev=ns+t.dur+gap(t)}
- return moved;
-}
+function replan(d,ref,oldStart,oldEnd,newStart,newEnd){return arrange(d,ref,newStart,newEnd,false)}
+function pushAfter(d,ref){return arrange(d,ref,ref.start,ref.start+ref.dur,false)}
+function replanFromNow(d){return arrange(d,null,0,0,true)}
 
 /* ---------- sound / alarm / wake ---------- */
 let AC=null,WL=null,ALARM_ON=false,alarmTimers=[];
@@ -713,7 +701,7 @@ function skyHead(k,isToday,tasks,done,total,tk0){
 }
 function taskRow(t,now,isToday,missedY){
  const late=isToday&&t.status==='todo'&&t.start+t.dur<now;
- const time=t.status==='done'?hm(t.actualStart)+'–'+hm(t.actualEnd)+' · '+fmtDur(t.actualEnd-t.actualStart):hm(t.start)+'–'+hm(t.start+t.dur)+' · '+fmtDur(t.dur);
+ const time=t.status==='done'?hm(t.actualStart)+'–'+hm(t.actualEnd)+'</span><span>'+fmtDur(t.actualEnd-t.actualStart):hm(t.start)+'–'+hm(t.start+t.dur)+'</span><span>'+fmtDur(t.dur);
  const chips=[];
  if(t.timer&&t.timer!==t.dur&&t.status!=='done')chips.push('⏱'+t.timer+'m');
  if(t.fixed)chips.push('📌');
@@ -904,7 +892,7 @@ const ACT={
   if(t.status==='todo'||t.status==='skipped')o.push(['swapPick','🔁 Replace with another activity']);
   o.push(['editDay','✏️ Edit time / timer / note'],['noteFor','💡 Save an idea for this'],['removeTask','🗑 Remove from this day']);
   sheet('<h3>'+t.emoji+' '+esc(t.name)+'</h3><div class="mut">'+(t.status==='done'?'Done '+hm(t.actualStart)+'–'+hm(t.actualEnd):'Planned '+hm(t.start)+'–'+hm(t.start+t.dur))+'</div>'+(t.note?'<div class="tnote">📝 '+esc(t.note)+'</div>':'')+'<div class="menu">'+o.map(x=>'<button data-act="'+x[0]+'" data-id="'+id+'">'+x[1]+'</button>').join('')+'</div>')},
- moveNow:id=>{closeSheet();const f=findTask(id);if(!f)return;const t=f.t,n=nowMin(),os=t.start;const R=findRunning();const ns=R?Math.max(n,R.t.start+R.t.dur):n;t.start=ns;replan(f.d,t,os,os+t.dur,ns,ns+t.dur);save();render();toast('Moved to '+hm(ns))},
+ moveNow:id=>{closeSheet();const f=findTask(id);if(!f)return;const t=f.t,n=nowMin(),os=t.start;const R=findRunning();const ns=R?Math.max(n,R.t.start+R.t.dur):n;t.start=ns;t.hold=true;const mv=replan(f.d,t,os,os+t.dur,ns,ns+t.dur);f.d.tasks.sort((a,b)=>a.start-b.start);save();render();toast('Moved to '+hm(ns)+(mv?' · '+mv+' other task'+(mv>1?'s':'')+' adjusted':' · the rest stays'))},
  skip:id=>{closeSheet();const f=findTask(id);if(!f)return;f.t.status='skipped';save();render();toast('Skipped. Tomorrow: never miss twice 💪')},
  unskip:id=>{closeSheet();const f=findTask(id);if(!f)return;f.t.status='todo';save();render()},
  undo:id=>{closeSheet();const f=findTask(id);if(!f)return;f.t.status='todo';delete f.t.actualStart;delete f.t.actualEnd;save();render()},
@@ -914,7 +902,7 @@ const ACT={
  noteFor:id=>{closeSheet();const f=findTask(id);const area=f&&f.t.tpl||'general';CTX={};
   sheet('<h3>💡 Idea for '+(f?f.t.emoji+' '+esc(f.t.name):'')+'</h3><textarea id="qn" rows="4" placeholder="Write it before it disappears…"></textarea><button class="btn pri wide" data-act="saveQuickNote" data-id="'+area+'">Save idea</button>');setTimeout(()=>{const q=$('#qn');q&&q.focus()},250)},
  saveQuickNote:area=>{const v=$('#qn').value.trim();if(!v)return closeSheet();S.notes.push({id:uid(),area:area,text:v,ts:Date.now(),pinned:false,done:false});save();closeSheet();toast('💡 Saved to Notes')},
- replanNow:()=>{const n=replanFromNow(day(todayKey()));save();render();toast(n?'↻ Re-planned '+n+' task'+(n>1?'s':'')+' from now':'All good — nothing to move')},
+ replanNow:()=>{const n=replanFromNow(day(todayKey()));save();render();const q=day(todayKey()).tasks.filter(t=>t.status==='todo'&&t.start+t.dur>nowMin()).sort((a,b)=>a.start-b.start),full=q.some((t,i)=>i&&t.start<q[i-1].start+q[i-1].dur);toast(full?'Not everything fits today. Skip a few with 😴':n?'↻ Re-planned '+n+' task'+(n>1?'s':'')+' from now':'All good — nothing to move')},
  addToday:()=>addPicker(VIEWKEY||todayKey()),
  addPlan:()=>addPicker(planKey()),
  addCustom:k=>{closeSheet();const isT=k===todayKey();editModal({_new:true,emoji:'⭐',name:'',color:pick(COLORS),start:isT?Math.ceil(nowMin()/5)*5:12*60,dur:30,timer:0,fixed:false,note:''},'day',k)},
@@ -942,7 +930,7 @@ const ACT={
   else{const st=inMin($('#eStart').value||'12:00');const note=$('#eNote').value.trim();const d=day(c.dayKey);
    let ref=t;
    if(t._new){ref=Object.assign({id:uid(),tpl:null,start:st,planStart:st,status:'todo',note:note},v);d.tasks.push(ref)}
-   else{Object.assign(t,v,{note:note});if(t.status==='todo'||t.status==='skipped'){t.start=st;t.planStart=st}}
+   else{Object.assign(t,v,{note:note});if(t.status==='todo'||t.status==='skipped'){t.start=st;t.planStart=st;delete t.hold}}
    const moved=ref.status==='todo'?pushAfter(d,ref):0;
    d.tasks.sort((a,b)=>a.start-b.start);save();closeSheet();render();toast('Saved'+(moved?' · moved '+moved+' task'+(moved>1?'s':'')+' after it':''))}},
  delEdit:()=>{const c=CTX;if(!confirm('Delete “'+c.t.name+'”?'))return;if(c.mode==='tpl'){S.template=S.template.filter(x=>x!==c.t);refreshPlanDay()}else{const d=day(c.dayKey);d.tasks=d.tasks.filter(x=>x!==c.t)}save();closeSheet();render()},
@@ -1028,6 +1016,8 @@ function routine2027(){
  S.routine='2027-01';save();toast('New 2027 routine is ready ✅');
 }
 routine2027();
+/* one-time repair: bring back tasks that the old rule pushed too far */
+if(S.fixPush!==1){S.fixPush=1;const d=S.days[todayKey()];if(d){arrange(d,null,0,0,false);d.tasks.sort((a,b)=>a.start-b.start)}save()}
 if(needAwake())keepAwake(true);
 render();
 ghSchedule(3000);
