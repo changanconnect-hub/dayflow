@@ -14,10 +14,10 @@
 @font-face{font-family:Familjen;src:url(font-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Familjen;src:url(font-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1EFF}
 /* The look follows the real sky: dawn, day, dusk, night (set in render) */
-:root{--page:#e4f1f8;--card:#fff;--card2:#d3e6f1;--field:#f4fafd;--tx:#10304a;--mut:#4b677d;--line:#b9d2e1;--pri:#10304a;--onpri:#fff;--sun:#ffc93c;--onsun:#10304a;--ok:#0b7a53;--okbg:#cdf0df;--warn:#8a5200;--warnbg:#ffedb8;--bad:#b3243f;--badbg:#ffdfe3;--link:#075f9a;--sky1:#7cc9f2;--sky2:#d2effb;--skytx:#10304a;--sea:#3f9fc9;--dot:#10304a;--fill:62%;--tint:20%;color-scheme:light}
+:root{--page:#e4f1f8;--card:#fff;--card2:#d3e6f1;--field:#f4fafd;--tx:#10304a;--mut:#4b677d;--line:#b9d2e1;--pri:#10304a;--onpri:#fff;--sun:#ffc93c;--onsun:#10304a;--ok:#0b7a53;--okbg:#cdf0df;--warn:#8a5200;--warnbg:#ffedb8;--bad:#b3243f;--badbg:#ffdfe3;--link:#075f9a;--sky1:#7cc9f2;--sky2:#d2effb;--skytx:#10304a;--sea:#3f9fc9;--dot:#10304a;--seatx:#06243a;--fill:62%;--tint:20%;color-scheme:light}
 :root[data-sky=dawn]{--page:#eef2f7;--card2:#dbe5ef;--sky1:#9fcdf0;--sky2:#ffd9b0;--sea:#6fa9c8}
-:root[data-sky=dusk]{--page:#f3eaf0;--card2:#e7d7e2;--field:#fcf8fb;--tx:#33204a;--mut:#6b567c;--line:#d5c1d3;--pri:#33204a;--onsun:#33204a;--sky1:#2e2f70;--sky2:#f2895c;--skytx:#fff;--sea:#5a3d78;--dot:#fff}
-:root[data-sky=night]{--page:#0c192c;--card:#16283f;--card2:#25405d;--field:#0f1f34;--tx:#eaf3fb;--mut:#a3b8cc;--line:#34506c;--pri:#eaf3fb;--onpri:#0c192c;--ok:#74e3b2;--okbg:#14403a;--warn:#ffd166;--warnbg:#40371a;--bad:#ffa0ae;--badbg:#472531;--link:#93ccf7;--sky1:#050d1c;--sky2:#1f4470;--skytx:#eaf3fb;--sea:#122c49;--dot:#eaf3fb;--fill:42%;--tint:16%;color-scheme:dark}
+:root[data-sky=dusk]{--page:#f3eaf0;--card2:#e7d7e2;--field:#fcf8fb;--tx:#33204a;--mut:#6b567c;--line:#d5c1d3;--pri:#33204a;--onsun:#33204a;--sky1:#2e2f70;--sky2:#f2895c;--skytx:#fff;--sea:#5a3d78;--seatx:#fff;--dot:#fff}
+:root[data-sky=night]{--page:#0c192c;--card:#16283f;--card2:#25405d;--field:#0f1f34;--tx:#eaf3fb;--mut:#a3b8cc;--line:#34506c;--pri:#eaf3fb;--onpri:#0c192c;--ok:#74e3b2;--okbg:#14403a;--warn:#ffd166;--warnbg:#40371a;--bad:#ffa0ae;--badbg:#472531;--link:#93ccf7;--sky1:#050d1c;--sky2:#1f4470;--skytx:#eaf3fb;--sea:#122c49;--seatx:#eaf3fb;--dot:#eaf3fb;--fill:42%;--tint:16%;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--page);color:var(--tx);font-family:Familjen,system-ui,-apple-system,Roboto,sans-serif;font-size:17px;line-height:1.35}
 body{min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom));transition:background-color .6s}
@@ -54,7 +54,7 @@ label input,label textarea,label select{margin-top:4px}
 .dn{border:0;background:color-mix(in srgb,var(--skytx) 14%,transparent);color:var(--skytx);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1}
 .dn:disabled{opacity:.3}
 .past{font-weight:700}
-.sky svg{display:block;width:calc(100% + 36px);margin:2px -18px 0;height:auto;overflow:visible}
+.sky svg{display:block;width:calc(100% + 36px);margin:12px -18px 0;height:auto;overflow:visible}
 .sky .arc{fill:none;stroke:var(--dot);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:2 5;stroke-linecap:round}
 .sky .td{fill:var(--sky2);stroke:var(--dot);stroke-width:1.8}
 .sky .td.on{fill:var(--dot)}
@@ -62,8 +62,14 @@ label input,label textarea,label select{margin-top:4px}
 .sky .sunb{fill:var(--sun)}.sky .sung{fill:var(--sun);opacity:.3}
 .sky .sea1{fill:var(--sea)}.sky .sea2{fill:var(--page)}
 .sky .star{fill:#fff;opacity:.7}
-.sky .cnt{fill:var(--skytx);font-size:44px;font-weight:700;letter-spacing:-.03em;text-anchor:middle}
-.sky .cnt2{fill:var(--skytx);font-size:14px;text-anchor:middle}
+.skyt{display:flex;justify-content:space-between;gap:10px}
+.sky .cnt{text-align:right;font-size:15px;line-height:1.1}
+.sky .cnt b{display:block;font-size:36px;letter-spacing:-.03em;line-height:1}
+.sky .arc.moon{stroke-opacity:.22}
+.sky text{fill:var(--skytx);text-anchor:middle;font-variant-numeric:tabular-nums}
+.sky .tt{font-size:11.5px}.sky .tt.nx{font-weight:700;font-size:12.5px}
+.sky .tnow{font-size:16px;font-weight:700}
+.sky .sr{font-size:13px;font-weight:600;fill:var(--seatx)}
 .focus{background:var(--sun);color:var(--onsun);border-radius:20px;padding:12px 16px;margin-bottom:12px}
 .banner{background:var(--card2);border-radius:20px;padding:12px 12px 12px 16px;margin-bottom:12px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .banner .btn{flex:0 0 auto}
@@ -666,18 +672,44 @@ function vToday(){
 /* ---------- sky ---------- */
 let SKY='day';
 const SKYBAR={dawn:'#9fcdf0',day:'#7cc9f2',dusk:'#2e2f70',night:'#050d1c'};
-function setSky(){const h=new Date().getHours();SKY=h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<20?'dusk':'night';document.documentElement.dataset.sky=SKY;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKYBAR[SKY]}
+/* real sunrise and sunset for Baku, in minutes of the phone's clock */
+function sunTimes(k){const [y,m,d]=k.split('-').map(Number),R=Math.PI/180,lat=40.41,lng=49.87;
+ const n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(n-1+.5);
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+ const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+ const ha=Math.acos(Math.cos(90.833*R)/(Math.cos(lat*R)*Math.cos(dec))-Math.tan(lat*R)*Math.tan(dec))/R;
+ const noon=720-4*lng-eq-new Date(y,m-1,d,12).getTimezoneOffset();
+ return {rise:Math.round(noon-4*ha),set:Math.round(noon+4*ha)}}
+function setSky(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),u=sunTimes(dk(d));SKY=m<u.rise-45||m>=u.set+45?'night':m<u.rise+60?'dawn':m<u.set-60?'day':'dusk';document.documentElement.dataset.sky=SKY;const e=document.querySelector('meta[name=theme-color]');if(e)e.content=SKYBAR[SKY]}
 function skyHead(k,isToday,tasks,done,total,tk0){
- const a=Math.min(540,...tasks.map(t=>t.start)),b=Math.max(1380,...tasks.map(t=>t.start));
- const pos=m=>{const f=Math.max(0,Math.min(1,(m-a)/(b-a)));return [(22+f*346).toFixed(1),(142-Math.sin(f*Math.PI)*112).toFixed(1)]};
- let arc='';for(let i=0;i<=40;i++)arc+=(i?'L':'M')+pos(a+(b-a)*i/40).join(' ');
- const dots=tasks.map(t=>{const p=pos(t.start);return '<circle class="td'+(t.status==='done'?' on':t.status==='skipped'?' skip':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="5"/>'}).join('');
- const s=pos(nowMin()),stars=SKY==='night'?[[30,20],[84,48],[140,4],[250,10],[318,38],[366,12],[206,-28],[352,-40]].map(q=>'<circle class="star" cx="'+q[0]+'" cy="'+q[1]+'" r="1.3"/>').join(''):'';
- const sun=!isToday?'':'<circle class="sung" cx="'+s[0]+'" cy="'+s[1]+'" r="22"/>'+(SKY==='night'?'<path class="sunb" transform="translate('+s[0]+' '+s[1]+')" d="M4-13A13 13 0 1 0 13 4 10.500 10.500 0 0 1 4-13z"/>':'<circle class="sunb" cx="'+s[0]+'" cy="'+s[1]+'" r="13"/>');
- return '<div class="sky"><div class="hello">'+greet().replace(/ \S+$/,'')+'</div><div class="date daynav"><button class="dn" data-act="dayPrev" aria-label="Day before"'+(k<=keyAdd(tk0,-7)?' disabled':'')+'>‹</button><span data-act="dayToday">'+fmtDate(k)+(isToday?'':' <span class="past">(past)</span>')+'</span>'+(isToday?'':'<button class="dn" data-act="dayNext" aria-label="Day after">›</button>')+'</div>'+
- '<svg viewBox="0 0 390 176" role="img" aria-label="'+done+' of '+total+' tasks done">'+stars+'<path class="arc" d="'+arc+'"/>'+sun+dots+
- '<text class="cnt" x="195" y="104">'+done+'/'+total+'</text><text class="cnt2" x="195" y="124">done</text>'+
- '<path class="sea1" d="M0 152q24-7 49 0t49 0 49 0 49 0 49 0 49 0 49 0 49 0V177H0z"/><path class="sea2" d="M0 167q32 7 65 0t65 0 65 0 65 0 65 0 65 0V177H0z"/></svg></div>';
+ const u=sunTimes(k),now=nowMin(),HZ=158;
+ const a=Math.min(u.rise-35,...tasks.map(t=>t.start-20),isToday?now-20:1e4),b=Math.max(1455,...tasks.map(t=>t.start+35),isToday?now+30:0);
+ const X=m=>8+(m-a)/(b-a)*374;
+ const isDay=m=>m>=u.rise&&m<=u.set;
+ const Y=m=>{if(isDay(m))return HZ-Math.sin((m-u.rise)/(u.set-u.rise)*Math.PI)*122;const st=m>u.set?u.set:u.set-1440,len=1440-(u.set-u.rise);return HZ-Math.sin((m-st)/len*Math.PI)*96};
+ const line=(f,t)=>{let o='';for(let i=0;i<=40;i++){const m=f+(t-f)*i/40;o+=(i?'L':'M')+X(m).toFixed(1)+' '+Y(m).toFixed(1)}return o};
+ const sx=X(now),sy=Y(now),sunUp=isDay(now),boxes=[];
+ const hit=q=>boxes.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
+ const txt=(x,y,t,c)=>'<text class="'+c+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+t+'</text>';
+ let sun='',lab='';
+ if(isToday){sun='<circle class="sung" cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="21"/>'+(sunUp?'<circle class="sunb" cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="12.5"/>':'<path class="sunb" transform="translate('+sx.toFixed(1)+' '+sy.toFixed(1)+')" d="M4-13A13 13 0 1 0 13 4 10.500 10.500 0 0 1 4-13z"/>');}
+ /* dots keep a little space between each other, so close tasks stay readable */
+ let last=-99;const D=tasks.map(t=>{const x=Math.max(X(t.start),last+10);last=x;const m=a+(x-8)/374*(b-a);return {t,x,y:Math.min(Y(m),HZ-4)}});
+ D.forEach(q=>boxes.push([q.x-5,q.y-5,q.x+5,q.y+5]));
+ if(isToday){let c=null;for(const [dx,dy] of [[0,-27],[-44,5],[44,5],[-34,-18],[34,-18],[0,38]]){const x=Math.max(24,Math.min(366,sx+dx)),y=Math.min(sy+dy,HZ-6),q=[x-21,y-13,x+21,y+2];if((dx<0&&sx+dx<24)||(dx>0&&sx+dx>366)||hit(q))continue;c=[x,y,q];break}
+  if(!c){const x=Math.max(24,Math.min(366,sx));c=[x,sy-27,[x-21,sy-40,x+21,sy-25]]}
+  lab+=txt(c[0],c[1],hm(now),'tnow');boxes.push([sx-14,sy-14,sx+14,sy+14],c[2])}
+ const dots=D.map(q=>'<circle class="td'+(q.t.status==='done'?' on':q.t.status==='skipped'?' skip':'')+'" cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="4.500"/>').join('');
+ const nextT=tasks.find(t=>t.status==='todo'&&t.start+t.dur>=now);
+ D.slice().sort((p,q)=>(q.t===nextT)-(p.t===nextT)).forEach(q=>{
+  for(const [dx,dy] of [[0,-10],[-21,-3],[21,10],[0,19],[22,-4],[-21,10]]){const x=q.x+dx,y=q.y+dy,bx=[x-15,y-10,x+15,y+1];
+   if(bx[0]<2||bx[2]>388||bx[3]>HZ-3||hit(bx))continue;boxes.push(bx);lab+=txt(x,y,hm(q.t.start),'tt'+(isToday&&q.t===nextT?' nx':''));break}});
+ const stars=SKY==='night'?[[30,20],[84,58],[140,14],[180,70],[250,10],[206,-28],[120,-6],[60,96]].map(q=>'<circle class="star" cx="'+q[0]+'" cy="'+q[1]+'" r="1.3"/>').join(''):'';
+ const rx=Math.max(34,X(u.rise)),tx=X(u.set);
+ return '<div class="sky"><div class="skyt"><div><div class="hello">'+greet().replace(/ \S+$/,'')+'</div><div class="date daynav"><button class="dn" data-act="dayPrev" aria-label="Day before"'+(k<=keyAdd(tk0,-7)?' disabled':'')+'>‹</button><span data-act="dayToday">'+fmtDate(k)+(isToday?'':' <span class="past">(past)</span>')+'</span>'+(isToday?'':'<button class="dn" data-act="dayNext" aria-label="Day after">›</button>')+'</div></div><div class="cnt"><b>'+done+'/'+total+'</b>done</div></div>'+
+ '<svg viewBox="0 0 390 206" role="img" aria-label="Sunrise '+hm(u.rise)+', sunset '+hm(u.set)+'. '+done+' of '+total+' tasks done">'+stars+'<path class="arc" d="'+line(u.rise,u.set)+'"/><path class="arc moon" d="'+line(u.set,b)+'"/>'+(a<u.rise?'<path class="arc moon" d="'+line(a,u.rise)+'"/>':'')+sun+
+ '<path class="sea1" d="M0 '+(HZ+3)+'q24-6 49 0t49 0 49 0 49 0 49 0 49 0 49 0 49 0V207H0z"/><path class="sea2" d="M0 196q32 7 65 0t65 0 65 0 65 0 65 0 65 0V207H0z"/>'+dots+lab+
+ txt(rx,HZ+25,'↑ '+hm(u.rise),'sr')+txt(tx,HZ+25,'↓ '+hm(u.set),'sr')+'</svg></div>';
 }
 function taskRow(t,now,isToday,missedY){
  const late=isToday&&t.status==='todo'&&t.start+t.dur<now;
